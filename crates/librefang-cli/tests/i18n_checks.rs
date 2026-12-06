@@ -224,7 +224,7 @@ fn is_potential_untranslated_literal(lit: &str) -> bool {
         "Invalid agent ID",
         "Parse error",
         "Content-Length: {}rnrn{}",
-        "Send a message to LibreFang agent '{name}'",
+        "Send a message to Λiworker agent '{name}'",
         "Message to send to the agent",
         "Missing 'message' argument",
         "Unknown tool: {tool_name}",

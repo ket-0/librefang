@@ -1,6 +1,6 @@
 # --- Daemon lifecycle ---
 daemon-starting = Starting daemon...
-daemon-stopped = LibreFang daemon stopped.
+daemon-stopped = Λiworker daemon stopped.
 kernel-booted = Kernel booted ({ $provider }/{ $model })
 models-available = { $count } models available
 agents-loaded = { $count } agent(s) loaded
@@ -114,8 +114,8 @@ hint-config-edit = Fix with: librefang config edit
 hint-set-key = Or run: librefang config set-key groq
 
 # --- Init ---
-init-quick-success = LibreFang initialized (quick mode)
-init-interactive-success = LibreFang initialized!
+init-quick-success = Λiworker initialized (quick mode)
+init-interactive-success = Λiworker initialized!
 init-cancelled = Setup cancelled.
 init-next-start = Start the daemon:  librefang start
 init-next-chat = Chat:              librefang chat
@@ -142,7 +142,7 @@ error-daemon-comm-fix = Check `librefang status` or restart: librefang start
 error-boot-config = Failed to parse configuration
 error-boot-config-fix = Check your config.toml syntax: librefang config show
 error-boot-db = Database error (file may be locked)
-error-boot-db-fix = Check if another LibreFang process is running: librefang status
+error-boot-db-fix = Check if another Λiworker process is running: librefang status
 error-boot-auth = LLM provider authentication failed
 error-boot-auth-fix = Run `librefang doctor` to check your API key configuration
 error-boot-generic = Failed to boot kernel: { $error }
@@ -182,8 +182,8 @@ manifest-not-found-fix = Use `librefang agent new` to spawn from a template inst
 error-reading-manifest = Error reading manifest: { $error }
 
 # --- Status ---
-section-daemon-status = LibreFang Daemon Status
-section-status-inprocess = LibreFang Status (in-process)
+section-daemon-status = Λiworker Daemon Status
+section-status-inprocess = Λiworker Status (in-process)
 section-active-agents = Active Agents
 section-persisted-agents = Persisted Agents
 label-daemon-not-running = NOT RUNNING
@@ -212,8 +212,8 @@ auth-api-key = API key
 auth-dashboard-login = dashboard login
 
 # --- Doctor ---
-doctor-title = LibreFang Doctor
-doctor-all-passed = All checks passed! LibreFang is ready.
+doctor-title = Λiworker Doctor
+doctor-all-passed = All checks passed! Λiworker is ready.
 doctor-repairs-applied = Repairs applied. Re-run `librefang doctor` to verify.
 doctor-some-failed = Some checks failed.
 doctor-no-api-keys = No LLM provider API keys found!
@@ -446,10 +446,10 @@ hand-resumed = Hand instance '{ $label } (instance: { $instance_id })' resumed.
 # --- Daemon notify ---
 
 # --- System info ---
-section-system-info = LibreFang System Info
+section-system-info = Λiworker System Info
 
 # --- Uninstall ---
-uninstall-warning = This will completely uninstall LibreFang from your system.
+uninstall-warning = This will completely uninstall Λiworker from your system.
 uninstall-remove-data-kept =   • Remove data in { $path } (keeping config files)
 uninstall-remove-all =   • Remove { $path }
 uninstall-remove-binary =   • Remove binary: { $path }
@@ -457,7 +457,7 @@ uninstall-remove-cargo-binary =   • Remove cargo binary: { $path }
 uninstall-remove-autostart =   • Remove auto-start entries (if any)
 uninstall-clean-path =   • Clean PATH from shell configs (if any)
 uninstall-confirm-prompt =   Type 'uninstall' to confirm: 
-uninstall-goodbye = LibreFang has been uninstalled. Goodbye!
+uninstall-goodbye = Λiworker has been uninstalled. Goodbye!
 uninstall-cancelled = Cancelled.
 uninstall-stopping-daemon = Stopping running daemon...
 uninstall-removed = Removed { $path }
@@ -494,7 +494,7 @@ init-upgrade-legacy-openclaw-hint = Run `librefang migrate --from openclaw` to m
 init-upgrade-approval-warning = Your require_approval list only contains "shell_exec". File operations (file_write, file_delete) now require approval by default.
 init-upgrade-approval-hint = To enable: add "file_write" and "file_delete" to require_approval in config.toml
 init-upgrade-success-summary = Upgrade complete!
-init-upgrade-title = Upgrading LibreFang installation
+init-upgrade-title = Upgrading Λiworker installation
 init-upgrade-progress-label = Upgrading
 init-upgrade-backing-up = Backing up config
 init-upgrade-backup-success = Backed up config to backups/{ $name }
@@ -831,11 +831,11 @@ maintenance-update-unofficial-path = Automatic update only supports the official
 maintenance-update-package-manager-hint = If this binary came from another package manager, update it with that package manager instead.
 
 # doctor_cmd.rs
-doctor-check-librefang-dir-ok = LibreFang directory: { $path }
-doctor-check-librefang-dir-fail = LibreFang directory not found.
-doctor-check-librefang-dir-created = Created LibreFang directory
+doctor-check-librefang-dir-ok = Λiworker directory: { $path }
+doctor-check-librefang-dir-fail = Λiworker directory not found.
+doctor-check-librefang-dir-created = Created Λiworker directory
 doctor-check-librefang-dir-create-fail = Failed to create directory
-doctor-check-librefang-dir-not-found-init = LibreFang directory not found. Run `librefang init` first.
+doctor-check-librefang-dir-not-found-init = Λiworker directory not found. Run `librefang init` first.
 doctor-check-env-ok = .env file (permissions OK)
 doctor-check-env-fixed = .env file (permissions fixed to 0600)
 doctor-check-env-ok-generic = .env file
@@ -978,13 +978,13 @@ doctor-audit-config-syntax-error = { $path } has TOML syntax errors: { $error }
 doctor-audit-config-syntax-error-hint = Edit { $path } or restore from a backup.
 
 doctor-everyapi-absent = No EveryAPI gateway detected (no CLI on PATH, no credentials) — nothing to wire.
-doctor-everyapi-cli-not-logged-in = EveryAPI CLI is on PATH but no credentials file was found; run `everyapi login` first if you want to route LibreFang through it.
+doctor-everyapi-cli-not-logged-in = EveryAPI CLI is on PATH but no credentials file was found; run `everyapi login` first if you want to route Λiworker through it.
 doctor-everyapi-credentials-incomplete = EveryAPI credentials file exists but carries no usable relay_key; re-run `everyapi login` to refresh it.
-doctor-everyapi-not-connected = EveryAPI credentials found; LibreFang will auto-detect the managed provider and use the current relay key without copying it.
+doctor-everyapi-not-connected = EveryAPI credentials found; Λiworker will auto-detect the managed provider and use the current relay key without copying it.
 doctor-everyapi-provider-only = EveryAPI provider entry active at { $path }; API drivers route through the gateway.
 doctor-everyapi-provider-without-credentials = EveryAPI provider entry exists at { $path }, but no usable relay key was found; requests through the gateway will fail authentication.
 doctor-everyapi-provider-without-credentials-hint = Run `everyapi login`, then `librefang models connect everyapi` to refresh the stored key.
-doctor-everyapi-env-route-only = Environment variable { $var } redirects CLI-subprocess drivers (claude-code, codex-cli) to { $host }; LibreFang has no matching provider entry, so API drivers still use their configured providers.
+doctor-everyapi-env-route-only = Environment variable { $var } redirects CLI-subprocess drivers (claude-code, codex-cli) to { $host }; Λiworker has no matching provider entry, so API drivers still use their configured providers.
 doctor-everyapi-both-routes = Two independent gateway routes are active at once: { $var } sends CLI-subprocess drivers (claude-code, codex-cli) to { $host }, while the provider entry at { $path } routes API drivers separately. Which one applies to a given agent depends on its driver, not on either setting.
 doctor-everyapi-both-routes-hint = Keep both only if you meant to cover CLI and API drivers separately; otherwise unset { $var } or remove { $path } so a single route is in effect.
 
@@ -1007,7 +1007,7 @@ everyapi-connect-provider-rejected = The daemon rejected the provider definition
 everyapi-connect-pricing-fetch-failed = Could not fetch the gateway's pricing feed; registering models with no per-token price.
 everyapi-connect-pricing-fetch-failed-fix = Check that the gateway is reachable, then re-run this command to fill in the pricing. Until then, spend on these models is not counted against any budget.
 everyapi-connect-serialize-failed = Failed to build the provider catalog: { $error }
-everyapi-connect-key-saved = Relay key saved to the LibreFang .env file as { $env_var }.
+everyapi-connect-key-saved = Relay key saved to the Λiworker .env file as { $env_var }.
 everyapi-connect-key-save-failed = Failed to save the relay key: { $error }
 everyapi-connect-provider-written-daemon = Provider registered through the running daemon at { $path }; no restart needed.
 everyapi-connect-provider-written-file = Provider written to { $path }.
@@ -1078,7 +1078,7 @@ launcher-help-hints = ↑↓/jk scroll  PgUp/PgDn  g/G top/bottom  q back
 # CLI shared UI strings
 common-warning-config-default = warning: { $error }; using default config values for this command
 ui-brand-tagline = The open-source agent operating system
-ui-brand-title = LibreFang Agent OS
+ui-brand-title = Λiworker Agent OS
 ui-label-hint = hint:
 ui-label-next-steps = Next steps
 ui-label-fix = fix:
@@ -1143,7 +1143,7 @@ approval-header-status = STATUS
 approval-header-request = REQUEST
 
 # Auth command specific keys
-auth-error-create-home-dir = Failed to create LibreFang home directory: { $error }
+auth-error-create-home-dir = Failed to create Λiworker home directory: { $error }
 auth-error-write-secrets = Failed to write secrets.env: { $error }
 auth-error-parse-config = Failed to parse config.toml: { $error }
 auth-error-default-model-not-table = default_model is not a table
@@ -1629,7 +1629,7 @@ tui-welcome-menu-chat-hint = boot kernel locally, no daemon needed
 tui-welcome-menu-setup = Setup wizard
 tui-welcome-menu-setup-hint = configure providers & channels
 tui-welcome-menu-exit = Exit
-tui-welcome-menu-exit-hint = quit LibreFang
+tui-welcome-menu-exit-hint = quit Λiworker
 tui-welcome-tagline = Agent Operating System
 tui-welcome-ctrl-c-quit = Press Ctrl+C again to exit
 tui-welcome-hint-bar = ↑↓ navigate  enter select  q quit
@@ -2160,7 +2160,7 @@ tui-init-complete-label-daemon =   Daemon:
 tui-init-complete-daemon-running = running at { $url }
 tui-init-complete-daemon-not-running = not running
 tui-init-complete-daemon-pending = pending
-tui-init-complete-question =   How do you want to use LibreFang?
+tui-init-complete-question =   How do you want to use Λiworker?
 tui-init-complete-desktop-desc-installed = native window with system tray
 tui-init-complete-desktop-desc-not-installed = not installed
 tui-init-complete-opt-desktop = Desktop app

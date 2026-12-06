@@ -5,6 +5,7 @@
 //! with a single, testable, ordered prompt builder.
 
 use crate::str_utils::safe_truncate_str;
+use librefang_types::brand::BRAND_NAME;
 // ---------------------------------------------------------------------------
 // Skill prompt context budget
 // ---------------------------------------------------------------------------
@@ -483,7 +484,7 @@ fn sanitize_provider_heading(raw: &str) -> String {
 fn build_identity_section(ctx: &PromptContext) -> String {
     if ctx.base_system_prompt.is_empty() {
         format!(
-            "You are {}, an AI agent running inside the LibreFang Agent OS.\n{}",
+            "You are {}, an AI agent running inside the {BRAND_NAME} Agent OS.\n{}",
             ctx.agent_name, ctx.agent_description
         )
     } else {
@@ -1391,7 +1392,7 @@ fn build_channel_section(
             .eq_ignore_ascii_case(librefang_channels::types::SYSTEM_CHANNEL_WEBUI)
         {
             section.push_str(
-                "\n\nYou are on the LibreFang web interface. Files, images, and media you \
+                "\n\nYou are on the Λiworker web interface. Files, images, and media you \
                  generate are NOT delivered automatically — the browser only sees what your \
                  reply text embeds. Include the `/api/uploads/...` URL the generating tool \
                  returned in your response so it renders. Do NOT use `channel_send` to reply \

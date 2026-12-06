@@ -6,6 +6,7 @@
 
 use librefang_kernel::config::librefang_home;
 use librefang_kernel::AgentSubsystemApi;
+use librefang_types::brand::BRAND_NAME;
 use tauri::Manager;
 use tauri_plugin_autostart::ManagerExt;
 use tauri_plugin_notification::NotificationExt;
@@ -69,7 +70,7 @@ fn change_server(app: &tauri::AppHandle) {
         if let Err(e) = w.eval(&js) {
             warn!("Failed to show connection screen: {e}");
         }
-        let _ = w.set_title("LibreFang — Connect");
+        let _ = w.set_title(&format!("{BRAND_NAME} — Connect"));
         let _ = w.show();
         let _ = w.unminimize();
         let _ = w.set_focus();
@@ -105,7 +106,7 @@ fn check_updates(app: &tauri::AppHandle) {
                     .builder()
                     .title("Installing Update...")
                     .body(format!(
-                        "Downloading LibreFang v{version}. App will restart shortly."
+                        "Downloading {BRAND_NAME} v{version}. App will restart shortly."
                     ))
                     .show();
                 // Perform install
@@ -125,7 +126,9 @@ fn check_updates(app: &tauri::AppHandle) {
                     .notification()
                     .builder()
                     .title("Up to Date")
-                    .body("You're running the latest version of LibreFang.")
+                    .body(format!(
+                        "You're running the latest version of {BRAND_NAME}."
+                    ))
                     .show();
             }
             Err(e) => {
@@ -202,6 +205,7 @@ fn get_agent_count(app: &tauri::AppHandle) -> usize {
 // ==========================================
 #[cfg(not(target_os = "linux"))]
 mod platform_tray {
+    use librefang_types::brand::{BRAND_NAME, BRAND_TAGLINE};
     use tauri::{
         menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem},
         tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
@@ -260,7 +264,13 @@ mod platform_tray {
         )?;
         let sep3 = PredefinedMenuItem::separator(app)?;
 
-        let quit = MenuItem::with_id(app, "quit", "Quit LibreFang", true, None::<&str>)?;
+        let quit = MenuItem::with_id(
+            app,
+            "quit",
+            format!("Quit {BRAND_NAME}"),
+            true,
+            None::<&str>,
+        )?;
 
         let menu = Menu::with_items(
             app,
@@ -309,7 +319,7 @@ mod platform_tray {
         let _tray = TrayIconBuilder::new()
             .icon(tray_icon)
             .menu(&menu)
-            .tooltip("LibreFang Agent OS")
+            .tooltip(BRAND_TAGLINE)
             .on_menu_event(move |app, event| match event.id().as_ref() {
                 "show" => {
                     if let Some(w) = app.get_webview_window("main") {
@@ -369,6 +379,7 @@ mod platform_tray {
 #[cfg(target_os = "linux")]
 mod platform_tray {
     use ksni::{menu::*, MenuItem, Tray, TrayMethods};
+    use librefang_types::brand::{BRAND_NAME, BRAND_TAGLINE};
     use tauri::Manager;
     use tauri_plugin_autostart::ManagerExt;
     use tracing::{info, warn};
@@ -391,12 +402,12 @@ mod platform_tray {
         }
 
         fn title(&self) -> String {
-            "LibreFang".into()
+            BRAND_NAME.into()
         }
 
         fn tool_tip(&self) -> ksni::ToolTip {
             ksni::ToolTip {
-                title: "LibreFang Agent OS".into(),
+                title: BRAND_TAGLINE.into(),
                 ..Default::default()
             }
         }
@@ -506,7 +517,7 @@ mod platform_tray {
             };
 
             let quit = StandardItem {
-                label: "Quit LibreFang".into(),
+                label: format!("Quit {BRAND_NAME}"),
                 activate: Box::new(|this: &mut LibreFangLinuxTray| {
                     super::quit_app(&this.app_handle);
                 }),

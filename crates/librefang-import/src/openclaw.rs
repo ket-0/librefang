@@ -2122,7 +2122,7 @@ fn convert_agent_from_json(
         })
         .unwrap_or_else(|| {
             format!(
-                "You are {display_name}, an AI agent running on the LibreFang Agent OS. You are helpful, concise, and accurate."
+                "You are {display_name}, an AI agent running on the Λiworker Agent OS. You are helpful, concise, and accurate."
             )
         });
 
@@ -3141,7 +3141,7 @@ fn convert_legacy_agent(
 
     let system_prompt = oc.system_prompt.unwrap_or_else(|| {
         format!(
-            "You are {}, an AI agent running on the LibreFang Agent OS. {}",
+            "You are {}, an AI agent running on the Λiworker Agent OS. {}",
             oc.name,
             if oc.description.is_empty() {
                 "You are helpful, concise, and accurate.".to_string()

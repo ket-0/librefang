@@ -11,6 +11,7 @@ pub mod agent_type;
 pub mod agent_type_store;
 pub mod approval;
 pub mod backoff;
+pub mod brand;
 pub mod capability;
 pub mod comms;
 pub mod config;

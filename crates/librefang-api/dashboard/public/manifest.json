@@ -1,6 +1,6 @@
 {
-  "name": "LibreFang Dashboard",
-  "short_name": "LibreFang",
+  "name": "Λiworker Dashboard",
+  "short_name": "Λiworker",
   "description": "Autonomous Agent Operating System Dashboard",
   "start_url": "/dashboard/#/overview",
   "display": "standalone",

@@ -16,6 +16,7 @@ use crate::tui::theme;
 use crate::tui::widgets;
 use librefang_extensions::dotenv;
 use librefang_runtime::model_catalog::ModelCatalog;
+use librefang_types::brand::BRAND_NAME;
 use librefang_types::model_catalog::ModelTier;
 
 const INIT_WIZARD_CONFIG_TEMPLATE: &str =
@@ -1351,7 +1352,7 @@ fn draw(f: &mut Frame, area: Rect, state: &mut State) {
     // Header: "LibreFang Init  Step X of 7"
     let header = Line::from(vec![
         Span::styled(
-            "LibreFang",
+            BRAND_NAME,
             Style::default()
                 .fg(theme::ACCENT)
                 .add_modifier(Modifier::BOLD),

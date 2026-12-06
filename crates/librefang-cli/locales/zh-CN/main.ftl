@@ -1,6 +1,6 @@
 # --- Daemon lifecycle ---
 daemon-starting = 正在启动守护进程...
-daemon-stopped = LibreFang 守护进程已停止。
+daemon-stopped = Λiworker 守护进程已停止。
 kernel-booted = 内核已启动 ({ $provider }/{ $model })
 models-available = { $count } 个模型可用
 agents-loaded = 已加载 { $count } 个智能体
@@ -102,8 +102,8 @@ hint-config-edit = 修复方法：librefang config edit
 hint-set-key = 或运行：librefang config set-key groq
 
 # --- Init ---
-init-quick-success = LibreFang 已初始化（快速模式）
-init-interactive-success = LibreFang 初始化完成！
+init-quick-success = Λiworker 已初始化（快速模式）
+init-interactive-success = Λiworker 初始化完成！
 init-cancelled = 设置已取消。
 init-next-start = 启动守护进程：librefang start
 init-next-chat = 聊天：          librefang chat
@@ -130,7 +130,7 @@ error-daemon-comm-fix = 请检查 `librefang status` 或重启：librefang start
 error-boot-config = 解析配置失败
 error-boot-config-fix = 请检查 config.toml 语法：librefang config show
 error-boot-db = 数据库错误（文件可能被锁定）
-error-boot-db-fix = 请检查是否有其他 LibreFang 进程在运行：librefang status
+error-boot-db-fix = 请检查是否有其他 Λiworker 进程在运行：librefang status
 error-boot-auth = LLM 提供商认证失败
 error-boot-auth-fix = 运行 `librefang doctor` 检查 API 密钥配置
 error-boot-generic = 内核启动失败：{ $error }
@@ -170,8 +170,8 @@ manifest-not-found-fix = 请使用 `librefang agent new` 从模板创建
 error-reading-manifest = 读取清单错误：{ $error }
 
 # --- Status ---
-section-daemon-status = LibreFang 守护进程状态
-section-status-inprocess = LibreFang 状态（进程内）
+section-daemon-status = Λiworker 守护进程状态
+section-status-inprocess = Λiworker 状态（进程内）
 section-active-agents = 活跃智能体
 section-persisted-agents = 已持久化智能体
 label-daemon-not-running = 未运行
@@ -199,8 +199,8 @@ auth-api-key = API 密钥
 auth-dashboard-login = 控制台登录
 
 # --- Doctor ---
-doctor-title = LibreFang 诊断
-doctor-all-passed = 所有检查已通过！LibreFang 已就绪。
+doctor-title = Λiworker 诊断
+doctor-all-passed = 所有检查已通过！Λiworker 已就绪。
 doctor-repairs-applied = 已应用修复。请重新运行 `librefang doctor` 以验证。
 doctor-some-failed = 部分检查未通过。
 doctor-no-api-keys = 未找到 LLM 提供商 API 密钥！
@@ -329,10 +329,10 @@ hand-resumed = Hand 实例 '{ $id }' 已恢复。
 # --- Daemon notify ---
 
 # --- System info ---
-section-system-info = LibreFang 系统信息
+section-system-info = Λiworker 系统信息
 
 # --- Uninstall ---
-uninstall-goodbye = LibreFang 已卸载。再见！
+uninstall-goodbye = Λiworker 已卸载。再见！
 uninstall-cancelled = 已取消。
 uninstall-stopping-daemon = 正在停止运行中的守护进程...
 uninstall-removed = 已移除 { $path }
@@ -434,7 +434,7 @@ common-error-find-exe = 找不到可执行文件：{ $error }
 common-error-spawn-daemon = 无法启动后台守护进程：{ $error }
 common-error-daemon-timeout = 守护进程未在 10 秒内就绪
 
-ui-brand-title = LibreFang Agent OS
+ui-brand-title = Λiworker Agent OS
 progress-fail = [失败]
 
 # acp.rs
@@ -688,7 +688,7 @@ tui-welcome-menu-chat-hint = 本地启动内核，无需守护进程
 tui-welcome-menu-setup = 设置向导
 tui-welcome-menu-setup-hint = 配置提供商与通道
 tui-welcome-menu-exit = 退出
-tui-welcome-menu-exit-hint = 退出 LibreFang
+tui-welcome-menu-exit-hint = 退出 Λiworker
 tui-welcome-tagline = 智能体操作系统
 tui-welcome-ctrl-c-quit = 再次按下 Ctrl+C 退出
 tui-welcome-hint-bar = ↑↓ 导航  enter 选择  q 退出
@@ -1206,7 +1206,7 @@ tui-init-complete-label-daemon =   守护进程:
 tui-init-complete-daemon-running = 运行于 { $url }
 tui-init-complete-daemon-not-running = 未运行
 tui-init-complete-daemon-pending = 等待中
-tui-init-complete-question =   您想如何使用 LibreFang？
+tui-init-complete-question =   您想如何使用 Λiworker？
 tui-init-complete-desktop-desc-installed = 带系统托盘的原生窗口
 tui-init-complete-desktop-desc-not-installed = 未安装
 tui-init-complete-opt-desktop = 桌面应用
@@ -1706,7 +1706,7 @@ config-test-ok = 正常
 config-test-failed = 失败 (401/403)
 config-test-unverified = 无法验证（可能仍可使用）
 # --- Hand commands ---
-uninstall-warning = 这将从系统中完全卸载 LibreFang。
+uninstall-warning = 这将从系统中完全卸载 Λiworker。
 uninstall-remove-data-kept =   • 移除 { $path } 中的数据（保留配置文件）
 uninstall-remove-all =   • 移除 { $path }
 uninstall-remove-binary =   • 移除二进制文件：{ $path }
@@ -1727,7 +1727,7 @@ init-upgrade-legacy-openclaw-hint = 运行 `librefang migrate --from openclaw` �
 init-upgrade-approval-warning = 你的 require_approval 列表只包含 "shell_exec"。文件操作（file_write、file_delete）现在默认也需要批准。
 init-upgrade-approval-hint = 启用方法：在 config.toml 的 require_approval 中添加 "file_write" 和 "file_delete"
 init-upgrade-success-summary = 升级完成！
-init-upgrade-title = 正在升级 LibreFang 安装
+init-upgrade-title = 正在升级 Λiworker 安装
 init-upgrade-progress-label = 正在升级
 init-upgrade-backing-up = 正在备份配置
 init-upgrade-backup-success = 已将配置备份到 backups/{ $name }
@@ -2043,11 +2043,11 @@ maintenance-update-cargo-blocked = 此二进制文件通过 cargo 安装。出�
 maintenance-update-unofficial-path = 自动更新仅支持官方安装路径（{ $path }）。当前二进制文件从其他位置运行。
 maintenance-update-package-manager-hint = 如果此二进制文件来自其他包管理器，请使用该包管理器更新。
 # doctor_cmd.rs
-doctor-check-librefang-dir-ok = LibreFang 目录：{ $path }
-doctor-check-librefang-dir-fail = 未找到 LibreFang 目录。
-doctor-check-librefang-dir-created = 已创建 LibreFang 目录
+doctor-check-librefang-dir-ok = Λiworker 目录：{ $path }
+doctor-check-librefang-dir-fail = 未找到 Λiworker 目录。
+doctor-check-librefang-dir-created = 已创建 Λiworker 目录
 doctor-check-librefang-dir-create-fail = 创建目录失败
-doctor-check-librefang-dir-not-found-init = 未找到 LibreFang 目录。请先运行 `librefang init`。
+doctor-check-librefang-dir-not-found-init = 未找到 Λiworker 目录。请先运行 `librefang init`。
 doctor-check-env-ok = .env 文件（权限正常）
 doctor-check-env-fixed = .env 文件（权限已修正为 0600）
 doctor-check-env-ok-generic = .env 文件
@@ -2183,13 +2183,13 @@ doctor-audit-config-syntax-error = { $path } 存在 TOML 语法错误：{ $error
 doctor-audit-config-syntax-error-hint = 编辑 { $path }，或从备份恢复。
 
 doctor-everyapi-absent = 未检测到 EveryAPI 网关（PATH 中没有 CLI，也没有凭据文件），无需接入。
-doctor-everyapi-cli-not-logged-in = PATH 中存在 EveryAPI CLI，但未找到凭据文件；若要让 LibreFang 走该网关，请先执行 `everyapi login`。
+doctor-everyapi-cli-not-logged-in = PATH 中存在 EveryAPI CLI，但未找到凭据文件；若要让 Λiworker 走该网关，请先执行 `everyapi login`。
 doctor-everyapi-credentials-incomplete = EveryAPI 凭据文件存在，但其中没有可用的 relay_key；请重新执行 `everyapi login` 刷新凭据。
-doctor-everyapi-not-connected = 已找到 EveryAPI 凭据；LibreFang 会自动识别托管 provider，并直接使用当前 relay key，不再复制密钥。
+doctor-everyapi-not-connected = 已找到 EveryAPI 凭据；Λiworker 会自动识别托管 provider，并直接使用当前 relay key，不再复制密钥。
 doctor-everyapi-provider-only = EveryAPI provider 条目已在 { $path } 生效；API driver 会经由该网关。
 doctor-everyapi-provider-without-credentials = EveryAPI provider 条目存在于 { $path }，但找不到可用的 relay key；经由该网关的请求会认证失败。
 doctor-everyapi-provider-without-credentials-hint = 先运行 `everyapi login`，再运行 `librefang models connect everyapi` 刷新已保存的密钥。
-doctor-everyapi-env-route-only = 环境变量 { $var } 把 CLI 子进程 driver（claude-code、codex-cli）指向了 { $host }；LibreFang 没有对应的 provider 条目，因此 API driver 仍使用各自配置的 provider。
+doctor-everyapi-env-route-only = 环境变量 { $var } 把 CLI 子进程 driver（claude-code、codex-cli）指向了 { $host }；Λiworker 没有对应的 provider 条目，因此 API driver 仍使用各自配置的 provider。
 doctor-everyapi-both-routes = 当前同时存在两条互相独立的网关路由：{ $var } 把 CLI 子进程 driver（claude-code、codex-cli）指向 { $host }，而 { $path } 处的 provider 条目单独为 API driver 提供路由。某个 agent 实际走哪一条，取决于它使用的 driver，而不是这两处配置本身。
 doctor-everyapi-both-routes-hint = 如果你确实想分别覆盖 CLI driver 和 API driver，可保留两者；否则请取消设置 { $var } 或删除 { $path }，只保留一条路由。
 
@@ -2212,7 +2212,7 @@ everyapi-connect-provider-rejected = 守护进程拒绝了该 provider 定义：
 everyapi-connect-pricing-fetch-failed = 无法获取网关的计费信息；注册的模型将不带任何按 token 计费的价格。
 everyapi-connect-pricing-fetch-failed-fix = 请确认网关可访问，然后重新运行本命令以补全价格。在此之前，这些模型的花费不会计入任何预算。
 everyapi-connect-serialize-failed = 构建 provider 目录失败：{ $error }
-everyapi-connect-key-saved = relay key 已以 { $env_var } 的名义写入 LibreFang 的 .env 文件。
+everyapi-connect-key-saved = relay key 已以 { $env_var } 的名义写入 Λiworker 的 .env 文件。
 everyapi-connect-key-save-failed = 保存 relay key 失败：{ $error }
 everyapi-connect-provider-written-daemon = 已通过运行中的守护进程在 { $path } 注册 provider，无需重启。
 everyapi-connect-provider-written-file = provider 已写入 { $path }。
@@ -2339,7 +2339,7 @@ approval-none-pending = 没有待处理的批准请求。
 approval-header-status = 状态
 approval-header-request = 请求
 # Auth command specific keys
-auth-error-create-home-dir = 创建 LibreFang 主目录失败：{ $error }
+auth-error-create-home-dir = 创建 Λiworker 主目录失败：{ $error }
 auth-error-write-secrets = 写入 secrets.env 失败：{ $error }
 auth-error-parse-config = 解析 config.toml 失败：{ $error }
 auth-error-default-model-not-table = default_model 不是表

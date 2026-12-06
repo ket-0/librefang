@@ -1,9 +1,13 @@
 <p align="center">
-  <img src="../public/assets/logo.png" width="160" alt="LibreFang Logo" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../public/assets/logo-dark.png" />
+    <img src="../public/assets/logo.png" width="200" alt="Aiworker logo" />
+  </picture>
 </p>
 
-<h1 align="center">LibreFang</h1>
+<h1 align="center">Λiworker</h1>
 <h3 align="center">自由なエージェントオペレーティングシステム — Libre は自由を意味する</h3>
+<p align="center"><sub>Λiworker is a fork of <a href="https://github.com/librefang/librefang">LibreFang</a>, used under the MIT License.</sub></p>
 
 <p align="center">
   Rust で構築されたオープンソース Agent OS。24 クレート。2,100+ テスト。clippy 警告ゼロ。
@@ -32,16 +36,16 @@
 
 ---
 
-## LibreFang とは？
+## Λiworker とは？
 
-LibreFang は **エージェントオペレーティングシステム** — Rust でゼロから構築された、自律型 AI エージェントを実行するための完全なプラットフォームです。チャットボットフレームワークでも、Python ラッパーでもありません。
+Λiworker は **エージェントオペレーティングシステム** — Rust でゼロから構築された、自律型 AI エージェントを実行するための完全なプラットフォームです。チャットボットフレームワークでも、Python ラッパーでもありません。
 
-従来のエージェントフレームワークは入力を待ちます。LibreFang は**あなたのために働くエージェント**を実行します — スケジュールに従い、24時間365日、ターゲットの監視、リード生成、ソーシャルメディア管理、ダッシュボードへのレポートを行います。
+従来のエージェントフレームワークは入力を待ちます。Λiworker は**あなたのために働くエージェント**を実行します — スケジュールに従い、24時間365日、ターゲットの監視、リード生成、ソーシャルメディア管理、ダッシュボードへのレポートを行います。
 
-> LibreFang は [`RightNow-AI/openfang`](https://github.com/RightNow-AI/openfang) のコミュニティフォークで、オープンガバナンスとマージファーストの PR ポリシーを採用しています。詳細は [GOVERNANCE.md](../GOVERNANCE.md) を参照。
+> Λiworker は [`RightNow-AI/openfang`](https://github.com/RightNow-AI/openfang) のコミュニティフォークで、オープンガバナンスとマージファーストの PR ポリシーを採用しています。詳細は [GOVERNANCE.md](../GOVERNANCE.md) を参照。
 
 <p align="center">
-  <img src="../public/assets/dashboard.png" width="800" alt="LibreFang ダッシュボード" />
+  <img src="../public/assets/dashboard.png" width="800" alt="Λiworker ダッシュボード" />
 </p>
 
 ## クイックスタート
@@ -63,14 +67,14 @@ librefang start
 <details open>
 <summary><strong>Homebrew</strong></summary>
 
-> 🎉 **LibreFang が [homebrew-core](https://github.com/Homebrew/homebrew-core/pull/290413) に登録されました！**
+> 🎉 **Λiworker が [homebrew-core](https://github.com/Homebrew/homebrew-core/pull/290413) に登録されました！**
 > 2026-07-08 に公式 Homebrew に採用されました — tap 不要、追加設定なしで CLI をインストールできます。
 
 ```bash
 brew install librefang              # CLI (stable) — 公式 homebrew-core
 ```
 
-デスクトップ版とプレリリースチャンネルは引き続き LibreFang tap から配布されます：
+デスクトップ版とプレリリースチャンネルは引き続き Λiworker tap から配布されます：
 
 ```bash
 brew tap librefang/tap
@@ -86,10 +90,10 @@ brew install --cask librefang       # Desktop (stable)
 <summary><strong>Arch Linux (pacman)</strong></summary>
 
 > AUR のアカウント登録は一時的に利用できません。
-> そのため、LibreFang は現在、公式 pacman リポジトリを通じて署名済みパッケージを公開しています。
+> そのため、Λiworker は現在、公式 pacman リポジトリを通じて署名済みパッケージを公開しています。
 
 ```bash
-# LibreFang パッケージ署名鍵をインポートし、ローカルで信頼する
+# Λiworker パッケージ署名鍵をインポートし、ローカルで信頼する
 curl -fsSL https://packages.librefang.ai/librefang.gpg -o /tmp/librefang.gpg
 sudo pacman-key --add /tmp/librefang.gpg
 sudo pacman-key --finger 2C325B0F88706ED99C45E216DD09DC7D3E70E1E9
@@ -203,8 +207,8 @@ xtask                       ビルド自動化
 ```javascript
 // JavaScript/TypeScript
 npm install @librefang/sdk
-const { LibreFang } = require("@librefang/sdk");
-const client = new LibreFang("http://localhost:4545");
+const { Λiworker } = require("@librefang/sdk");
+const client = new Λiworker("http://localhost:4545");
 const agent = await client.agents.create({ template: "assistant" });
 const reply = await client.agents.message(agent.id, "Hello!");
 ```
@@ -221,8 +225,8 @@ reply = client.agents.message(agent["id"], "Hello!")
 ```rust
 // Rust
 cargo add librefang
-use librefang::LibreFang;
-let client = LibreFang::new("http://localhost:4545");
+use librefang::Λiworker;
+let client = Λiworker::new("http://localhost:4545");
 let agent = client.agents().create(CreateAgentRequest { template: Some("assistant".into()), .. }).await?;
 ```
 

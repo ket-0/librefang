@@ -1,9 +1,13 @@
 <p align="center">
-  <img src="../public/assets/logo.png" width="160" alt="LibreFang Logo" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../public/assets/logo-dark.png" />
+    <img src="../public/assets/logo.png" width="200" alt="Aiworker logo" />
+  </picture>
 </p>
 
-<h1 align="center">LibreFang</h1>
+<h1 align="center">Λiworker</h1>
 <h3 align="center">自由的 Agent 操作系统 — Libre 意味着自由</h3>
+<p align="center"><sub>Λiworker is a fork of <a href="https://github.com/librefang/librefang">LibreFang</a>, used under the MIT License.</sub></p>
 
 <p align="center">
   使用 Rust 构建的开源 Agent OS。24 个 crate。2,100+ 测试。零 clippy 警告。
@@ -32,16 +36,16 @@
 
 ---
 
-## 什么是 LibreFang？
+## 什么是 Λiworker？
 
-LibreFang 是一个 **Agent 操作系统** — 用 Rust 从头构建的完整自主 AI 智能体运行平台。不是聊天机器人框架，不是 Python 包装器。
+Λiworker 是一个 **Agent 操作系统** — 用 Rust 从头构建的完整自主 AI 智能体运行平台。不是聊天机器人框架，不是 Python 包装器。
 
-传统智能体框架等待你的输入。LibreFang 运行**为你工作的智能体** — 按计划全天候运行，监控目标、生成线索、管理社交媒体，并向控制台报告。
+传统智能体框架等待你的输入。Λiworker 运行**为你工作的智能体** — 按计划全天候运行，监控目标、生成线索、管理社交媒体，并向控制台报告。
 
-> LibreFang 是 [`RightNow-AI/openfang`](https://github.com/RightNow-AI/openfang) 的社区分支，采用开放治理和合并优先的 PR 政策。详见 [GOVERNANCE.md](../GOVERNANCE.md)。
+> Λiworker 是 [`RightNow-AI/openfang`](https://github.com/RightNow-AI/openfang) 的社区分支，采用开放治理和合并优先的 PR 政策。详见 [GOVERNANCE.md](../GOVERNANCE.md)。
 
 <p align="center">
-  <img src="../public/assets/dashboard.png" width="800" alt="LibreFang 控制台" />
+  <img src="../public/assets/dashboard.png" width="800" alt="Λiworker 控制台" />
 </p>
 
 ## 快速开始
@@ -63,14 +67,14 @@ librefang start
 <details open>
 <summary><strong>Homebrew</strong></summary>
 
-> 🎉 **LibreFang 已进入 [homebrew-core](https://github.com/Homebrew/homebrew-core/pull/290413)！**
+> 🎉 **Λiworker 已进入 [homebrew-core](https://github.com/Homebrew/homebrew-core/pull/290413)！**
 > 2026-07-08 正式合入官方 Homebrew 仓库——安装 CLI 无需额外配置，也无需再 tap。
 
 ```bash
 brew install librefang              # CLI (stable) — 官方 homebrew-core
 ```
 
-桌面版和预发布渠道仍通过 LibreFang tap 发布：
+桌面版和预发布渠道仍通过 Λiworker tap 发布：
 
 ```bash
 brew tap librefang/tap
@@ -85,10 +89,10 @@ brew install --cask librefang       # Desktop (stable)
 <details open>
 <summary><strong>Arch Linux (pacman)</strong></summary>
 
-> AUR 账户注册目前暂时不可用，因此 LibreFang 目前通过官方 pacman 仓库发布已签名的软件包。
+> AUR 账户注册目前暂时不可用，因此 Λiworker 目前通过官方 pacman 仓库发布已签名的软件包。
 
 ```bash
-# 导入并在本地信任 LibreFang 软件包签名密钥
+# 导入并在本地信任 Λiworker 软件包签名密钥
 curl -fsSL https://packages.librefang.ai/librefang.gpg -o /tmp/librefang.gpg
 sudo pacman-key --add /tmp/librefang.gpg
 sudo pacman-key --finger 2C325B0F88706ED99C45E216DD09DC7D3E70E1E9
@@ -202,8 +206,8 @@ xtask                       构建自动化
 ```javascript
 // JavaScript/TypeScript
 npm install @librefang/sdk
-const { LibreFang } = require("@librefang/sdk");
-const client = new LibreFang("http://localhost:4545");
+const { Λiworker } = require("@librefang/sdk");
+const client = new Λiworker("http://localhost:4545");
 const agent = await client.agents.create({ template: "assistant" });
 const reply = await client.agents.message(agent.id, "Hello!");
 ```
@@ -220,8 +224,8 @@ reply = client.agents.message(agent["id"], "Hello!")
 ```rust
 // Rust
 cargo add librefang
-use librefang::LibreFang;
-let client = LibreFang::new("http://localhost:4545");
+use librefang::Λiworker;
+let client = Λiworker::new("http://localhost:4545");
 let agent = client.agents().create(CreateAgentRequest { template: Some("assistant".into()), .. }).await?;
 ```
 
@@ -252,7 +256,7 @@ cargo fmt --all -- --check                               # 格式化检查
 
 ## 对比
 
-查看 [对比](https://docs.librefang.ai/getting-started/comparison#16-security-systems--defense-in-depth) 了解 LibreFang 与 OpenClaw、ZeroClaw、CrewAI、AutoGen、LangGraph 的基准测试和功能对比。
+查看 [对比](https://docs.librefang.ai/getting-started/comparison#16-security-systems--defense-in-depth) 了解 Λiworker 与 OpenClaw、ZeroClaw、CrewAI、AutoGen、LangGraph 的基准测试和功能对比。
 
 ## 中文文档
 

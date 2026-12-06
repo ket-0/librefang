@@ -59,9 +59,10 @@ import { changePassword, checkDashboardAuthMode, clearApiKey, dashboardLogin, da
 import { NotificationCenter } from "./components/NotificationCenter";
 import { OfflineBanner } from "./components/OfflineBanner";
 import { EveryApiPartnerLink } from "./components/EveryApiPartnerLink";
+import { BrandMark } from "./components/BrandMark";
+import { BRAND_NAME } from "./lib/brand";
 
 const USER_AVATAR_STYLE = { background: "linear-gradient(135deg,#a78bfa,#7c3aed)" } as const;
-const BRAND_MARK_STYLE = { background: "linear-gradient(135deg,#38bdf8,#0ea5e9)" } as const;
 // Tailwind v4: `before:` requires explicit `content-['']` for the pseudo
 // element to render at all.
 const NAV_ACTIVE_CLASS = "bg-brand/10 text-brand font-medium before:content-[''] before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-[2px] before:rounded-full before:bg-brand before:shadow-[0_0_8px_var(--color-brand)]";
@@ -1257,23 +1258,14 @@ function DashboardApp() {
         ${isMobileMenuOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"}
         ${isSidebarCollapsed ? "lg:w-[64px]" : "lg:w-[232px]"}
       `}>
-        {/* Brand block — 26px sky-gradient square with the LibreFang fang glyph,
-            "librefang" + "v{version} · prod" subtitle. Mirrors the design's
-            shell.jsx::Sidebar header. */}
+        {/* Brand block — 26px Λi app-icon tile, brand name + "v{version} · prod" subtitle. Mirrors the design's shell.jsx::Sidebar header. */}
         <div className={`flex h-14 items-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isSidebarCollapsed ? "lg:justify-center lg:px-0" : "justify-between px-3.5"
         }`}>
           <div className={`flex items-center gap-2.5 ${isSidebarCollapsed ? "lg:hidden" : ""}`}>
-            <div
-              className="flex h-[26px] w-[26px] items-center justify-center rounded-[7px] shrink-0 shadow-[0_0_16px_rgba(56,189,248,0.45),inset_0_1px_0_rgba(255,255,255,0.3)]"
-              style={BRAND_MARK_STYLE}
-            >
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M2 2 L7 12 L12 2 L9.5 4 L7 8 L4.5 4 Z" fill="#0c1424" stroke="#0c1424" strokeWidth="0.5" strokeLinejoin="round" />
-              </svg>
-            </div>
+            <BrandMark size={26} className="rounded-[7px] shadow-[0_0_16px_rgba(0,90,202,0.45)]" />
             <div className="flex flex-col min-w-0">
-              <strong className="text-[13.5px] font-semibold tracking-tight whitespace-nowrap leading-tight">librefang</strong>
+              <strong className="text-[13.5px] font-semibold tracking-tight whitespace-nowrap leading-tight">{BRAND_NAME}</strong>
               <span className="text-[10px] font-mono text-text-dim/80 whitespace-nowrap leading-tight">
                 {appVersion ? `v${appVersion}` : "v0.0.0"} · prod
               </span>
@@ -1381,7 +1373,7 @@ function DashboardApp() {
         <header className="relative flex h-12 shrink-0 items-center justify-between border-b border-border-subtle bg-surface px-3 sm:px-4">
           <div className="pointer-events-none absolute inset-x-0 top-0 hidden h-12 items-center justify-center lg:flex">
             <span className="font-mono text-[11px] text-text-dim">
-              librefang · {currentPageLabel}
+              {BRAND_NAME} · {currentPageLabel}
             </span>
           </div>
           <div className="flex items-center gap-2 min-w-0">
@@ -1394,15 +1386,8 @@ function DashboardApp() {
               <Menu className="h-4 w-4" />
             </button>
             <div className="flex items-center gap-2 lg:hidden">
-              <div
-                className="flex h-6 w-6 items-center justify-center rounded-md shrink-0 shadow-[0_0_12px_rgba(56,189,248,0.4)]"
-                style={BRAND_MARK_STYLE}
-              >
-                <svg width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M2 2 L7 12 L12 2 L9.5 4 L7 8 L4.5 4 Z" fill="#0c1424" />
-                </svg>
-              </div>
-              <strong className="text-[13px] font-semibold tracking-tight">librefang</strong>
+              <BrandMark size={24} className="rounded-md shadow-[0_0_12px_rgba(0,90,202,0.4)]" />
+              <strong className="text-[13px] font-semibold tracking-tight">{BRAND_NAME}</strong>
             </div>
             {/* Desktop: design-style breadcrumb. */}
             <div className="hidden lg:flex items-center gap-2 text-text-dim min-w-0">

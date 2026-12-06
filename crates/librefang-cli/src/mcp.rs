@@ -422,7 +422,7 @@ fn handle_message(backend: &McpBackend, msg: &Value) -> Option<Value> {
                 .map(|(_, name, description)| {
                     let tool_name = format!("librefang_agent_{}", name.replace('-', "_"));
                     let desc = if description.is_empty() {
-                        format!("Send a message to LibreFang agent '{name}'")
+                        format!("Send a message to Λiworker agent '{name}'")
                     } else {
                         description.clone()
                     };

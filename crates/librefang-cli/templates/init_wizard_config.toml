@@ -1,4 +1,4 @@
-# LibreFang Agent OS configuration
+# Λiworker Agent OS configuration
 # See https://github.com/librefang/librefang for documentation
 
 api_listen = "127.0.0.1:4545"

@@ -1,9 +1,13 @@
 <p align="center">
-  <img src="../public/assets/logo.png" width="160" alt="LibreFang Logo" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../public/assets/logo-dark.png" />
+    <img src="../public/assets/logo.png" width="200" alt="Aiworker logo" />
+  </picture>
 </p>
 
-<h1 align="center">LibreFang</h1>
+<h1 align="center">Λiworker</h1>
 <h3 align="center">Freies Agenten-Betriebssystem — Libre bedeutet Freiheit</h3>
+<p align="center"><sub>Λiworker is a fork of <a href="https://github.com/librefang/librefang">LibreFang</a>, used under the MIT License.</sub></p>
 
 <p align="center">
   Open-Source Agent OS in Rust. 24 Crates. 2.100+ Tests. Null Clippy-Warnungen.
@@ -32,16 +36,16 @@
 
 ---
 
-## Was ist LibreFang?
+## Was ist Λiworker?
 
-LibreFang ist ein **Agenten-Betriebssystem** — eine vollständige Plattform zur Ausführung autonomer KI-Agenten, von Grund auf in Rust gebaut. Kein Chatbot-Framework, kein Python-Wrapper.
+Λiworker ist ein **Agenten-Betriebssystem** — eine vollständige Plattform zur Ausführung autonomer KI-Agenten, von Grund auf in Rust gebaut. Kein Chatbot-Framework, kein Python-Wrapper.
 
-Herkömmliche Agenten-Frameworks warten auf Ihre Eingabe. LibreFang führt **Agenten aus, die für Sie arbeiten** — nach Zeitplan, 24/7, Ziele überwachen, Leads generieren, Social Media verwalten und an Ihr Dashboard berichten.
+Herkömmliche Agenten-Frameworks warten auf Ihre Eingabe. Λiworker führt **Agenten aus, die für Sie arbeiten** — nach Zeitplan, 24/7, Ziele überwachen, Leads generieren, Social Media verwalten und an Ihr Dashboard berichten.
 
-> LibreFang ist ein Community-Fork von [`RightNow-AI/openfang`](https://github.com/RightNow-AI/openfang) mit offener Governance und Merge-First PR-Policy. Siehe [GOVERNANCE.md](../GOVERNANCE.md) für Details.
+> Λiworker ist ein Community-Fork von [`RightNow-AI/openfang`](https://github.com/RightNow-AI/openfang) mit offener Governance und Merge-First PR-Policy. Siehe [GOVERNANCE.md](../GOVERNANCE.md) für Details.
 
 <p align="center">
-  <img src="../public/assets/dashboard.png" width="800" alt="LibreFang Dashboard" />
+  <img src="../public/assets/dashboard.png" width="800" alt="Λiworker Dashboard" />
 </p>
 
 ## Schnellstart
@@ -63,14 +67,14 @@ librefang start
 <details open>
 <summary><strong>Homebrew</strong></summary>
 
-> 🎉 **LibreFang ist jetzt in [homebrew-core](https://github.com/Homebrew/homebrew-core/pull/290413)!**
+> 🎉 **Λiworker ist jetzt in [homebrew-core](https://github.com/Homebrew/homebrew-core/pull/290413)!**
 > Am 2026-07-08 in den offiziellen Homebrew-Tap aufgenommen — die CLI lässt sich ohne Einrichtung und ohne Tap installieren.
 
 ```bash
 brew install librefang              # CLI (stable) — offizielles homebrew-core
 ```
 
-Die Desktop-App und die Vorabversions-Kanäle werden weiterhin über den LibreFang-Tap veröffentlicht:
+Die Desktop-App und die Vorabversions-Kanäle werden weiterhin über den Λiworker-Tap veröffentlicht:
 
 ```bash
 brew tap librefang/tap
@@ -86,10 +90,10 @@ brew install --cask librefang       # Desktop (stable)
 <summary><strong>Arch Linux (pacman)</strong></summary>
 
 > Die AUR-Kontoregistrierung ist vorübergehend nicht verfügbar.
-> Daher veröffentlicht LibreFang signierte Pakete derzeit über sein offizielles pacman-Repository.
+> Daher veröffentlicht Λiworker signierte Pakete derzeit über sein offizielles pacman-Repository.
 
 ```bash
-# LibreFang-Paketsignaturschlüssel importieren und lokal als vertrauenswürdig markieren
+# Λiworker-Paketsignaturschlüssel importieren und lokal als vertrauenswürdig markieren
 curl -fsSL https://packages.librefang.ai/librefang.gpg -o /tmp/librefang.gpg
 sudo pacman-key --add /tmp/librefang.gpg
 sudo pacman-key --finger 2C325B0F88706ED99C45E216DD09DC7D3E70E1E9
@@ -172,13 +176,13 @@ librefang-desktop           Tauri 2.0 native App (Tray, Benachrichtigungen, Shor
 librefang-import            OpenClaw, LangChain, AutoGPT Import-/Migrations-Engine
 librefang-http              Gemeinsamer HTTP-Client-Builder, Proxy, TLS-Fallback
 librefang-testing           Testinfrastruktur: Mock-Kernel, Mock-LLM-Driver und Testdienstprogramme für API-Routen
-librefang-telemetry         OpenTelemetry + Prometheus Metrik-Instrumentierung für LibreFang
-librefang-llm-driver        LLM-Driver-Trait und gemeinsame Typen für LibreFang
+librefang-telemetry         OpenTelemetry + Prometheus Metrik-Instrumentierung für Λiworker
+librefang-llm-driver        LLM-Driver-Trait und gemeinsame Typen für Λiworker
 librefang-llm-drivers       Konkrete LLM-Provider-Driver (Anthropic, OpenAI, Gemini, …), die das librefang-llm-driver Trait implementieren
-librefang-runtime-mcp       MCP (Model Context Protocol) Client für die LibreFang-Runtime
-librefang-kernel-handle     KernelHandle-Trait für In-Process-Aufrufer in den LibreFang-Kernel
-librefang-kernel-router     Hand/Template-Routing-Engine für den LibreFang-Kernel
-librefang-kernel-metering   Kostenmessung und Durchsetzung von Quoten für den LibreFang-Kernel
+librefang-runtime-mcp       MCP (Model Context Protocol) Client für die Λiworker-Runtime
+librefang-kernel-handle     KernelHandle-Trait für In-Process-Aufrufer in den Λiworker-Kernel
+librefang-kernel-router     Hand/Template-Routing-Engine für den Λiworker-Kernel
+librefang-kernel-metering   Kostenmessung und Durchsetzung von Quoten für den Λiworker-Kernel
 xtask                       Build-Automatisierung
 ```
 > **OFP wire is plaintext-by-design.** HMAC-SHA256 mutual auth + per-message
@@ -202,8 +206,8 @@ xtask                       Build-Automatisierung
 ```javascript
 // JavaScript/TypeScript
 npm install @librefang/sdk
-const { LibreFang } = require("@librefang/sdk");
-const client = new LibreFang("http://localhost:4545");
+const { Λiworker } = require("@librefang/sdk");
+const client = new Λiworker("http://localhost:4545");
 const agent = await client.agents.create({ template: "assistant" });
 const reply = await client.agents.message(agent.id, "Hello!");
 ```
@@ -220,8 +224,8 @@ reply = client.agents.message(agent["id"], "Hello!")
 ```rust
 // Rust
 cargo add librefang
-use librefang::LibreFang;
-let client = LibreFang::new("http://localhost:4545");
+use librefang::Λiworker;
+let client = Λiworker::new("http://localhost:4545");
 let agent = client.agents().create(CreateAgentRequest { template: Some("assistant".into()), .. }).await?;
 ```
 

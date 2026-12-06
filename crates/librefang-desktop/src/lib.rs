@@ -23,6 +23,7 @@ use librefang_extensions::dotenv;
 use librefang_kernel::event_bus::recv_event_skipping_lag;
 use librefang_kernel::EventSubsystemApi;
 use librefang_kernel::LibreFangKernel;
+use librefang_types::brand::BRAND_NAME;
 use librefang_types::event::{EventPayload, LifecycleEvent, SystemEvent};
 use std::net::IpAddr;
 use std::sync::Arc;
@@ -218,7 +219,7 @@ pub async fn forward_kernel_events(
             ),
             EventPayload::System(SystemEvent::KernelStopping) => (
                 "Kernel Stopping".to_string(),
-                "LibreFang kernel is shutting down".to_string(),
+                format!("{BRAND_NAME} kernel is shutting down"),
             ),
             EventPayload::System(SystemEvent::QuotaEnforced {
                 agent_id,
@@ -510,7 +511,7 @@ pub fn run(server_url: Option<String>, force_local: bool) {
                                 .expect("lfconnect URL must parse"),
                         ),
                     )
-                    .title("LibreFang — Connect")
+                    .title(format!("{BRAND_NAME} — Connect"))
                     .inner_size(1280.0, 800.0)
                     .min_inner_size(800.0, 600.0)
                     .center()
@@ -524,7 +525,7 @@ pub fn run(server_url: Option<String>, force_local: bool) {
                         "main",
                         WebviewUrl::External(initial_url.parse().expect("Invalid server URL")),
                     )
-                    .title("LibreFang")
+                    .title(BRAND_NAME)
                     .inner_size(1280.0, 800.0)
                     .min_inner_size(800.0, 600.0)
                     .center()

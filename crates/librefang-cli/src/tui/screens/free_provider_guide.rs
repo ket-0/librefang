@@ -16,6 +16,7 @@ use crate::i18n;
 use crate::tui::theme;
 use crate::tui::widgets;
 use librefang_extensions::dotenv;
+use librefang_types::brand::BRAND_NAME;
 
 // ── Constants ─────────────────────────────────────────────────────────────
 
@@ -324,7 +325,7 @@ fn draw(f: &mut Frame, area: Rect, state: &State) {
 
     // ── Header ──
     let header = Line::from(vec![
-        Span::styled("LibreFang", theme::title_style()),
+        Span::styled(BRAND_NAME, theme::title_style()),
         Span::styled(format!(" — {}", i18n::t("guide-title")), theme::dim_style()),
     ]);
     f.render_widget(Paragraph::new(header), chunks[1]);

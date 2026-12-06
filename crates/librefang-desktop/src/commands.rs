@@ -181,7 +181,7 @@ pub fn import_skill_file(
 
     if outcome.frozen {
         return Err(format!(
-            "Skill \"{skill_name}\" was installed, but the skill registry is frozen (Stable mode); restart LibreFang to load it"
+            "Skill \"{skill_name}\" was installed, but the skill registry is frozen (Stable mode); restart Λiworker to load it"
         ));
     }
     if !loaded {
@@ -495,7 +495,7 @@ pub async fn uninstall_app(app: tauri::AppHandle) -> Result<(), String> {
             .find(|p| p.extension().and_then(|e| e.to_str()) == Some("app"))
             .map(|p| p.to_path_buf())
             .ok_or_else(|| {
-                "App bundle (.app) not found — was LibreFang installed from a .dmg?".to_string()
+                "App bundle (.app) not found — was Λiworker installed from a .dmg?".to_string()
             })?;
 
         let path = bundle.to_string_lossy().replace('"', "\\\"");

@@ -1,6 +1,6 @@
 # --- Daemon lifecycle ---
 daemon-starting = 데몬을 시작하는 중...
-daemon-stopped = LibreFang 데몬이 중지되었습니다.
+daemon-stopped = Λiworker 데몬이 중지되었습니다.
 kernel-booted = 커널이 부팅됨 ({ $provider }/{ $model })
 models-available = { $count }개의 모델 사용 가능
 agents-loaded = { $count }개의 에이전트가 로드됨
@@ -114,8 +114,8 @@ hint-config-edit = 수정 방법: librefang config edit
 hint-set-key = 또는 실행하십시오: librefang config set-key groq
 
 # --- Init ---
-init-quick-success = LibreFang이 초기화되었습니다 (빠른 모드)
-init-interactive-success = LibreFang 초기화 완료!
+init-quick-success = Λiworker가 초기화되었습니다 (빠른 모드)
+init-interactive-success = Λiworker 초기화 완료!
 init-cancelled = 설정이 취소되었습니다.
 init-next-start = 데몬 시작:        librefang start
 init-next-chat = 채팅:             librefang chat
@@ -142,7 +142,7 @@ error-daemon-comm-fix = `librefang status`를 확인하거나 다시 시작하�
 error-boot-config = 구성 파싱에 실패했습니다
 error-boot-config-fix = config.toml 구문을 확인하십시오: librefang config show
 error-boot-db = 데이터베이스 오류 (파일이 잠겨 있을 수 있습니다)
-error-boot-db-fix = 다른 LibreFang 프로세스가 실행 중인지 확인하십시오: librefang status
+error-boot-db-fix = 다른 Λiworker 프로세스가 실행 중인지 확인하십시오: librefang status
 error-boot-auth = LLM 공급자 인증에 실패했습니다
 error-boot-auth-fix = `librefang doctor`를 실행하여 API 키 구성을 확인하십시오
 error-boot-generic = 커널 부팅 실패: { $error }
@@ -182,8 +182,8 @@ manifest-not-found-fix = 대신 `librefang agent new`를 사용하여 템플릿�
 error-reading-manifest = 매니페스트 읽기 오류: { $error }
 
 # --- Status ---
-section-daemon-status = LibreFang 데몬 상태
-section-status-inprocess = LibreFang 상태 (인프로세스)
+section-daemon-status = Λiworker 데몬 상태
+section-status-inprocess = Λiworker 상태 (인프로세스)
 section-active-agents = 활성 에이전트
 section-persisted-agents = 저장된 에이전트
 label-daemon-not-running = 실행 중 아님
@@ -212,8 +212,8 @@ auth-api-key = API 키
 auth-dashboard-login = 대시보드 로그인
 
 # --- Doctor ---
-doctor-title = LibreFang 진단
-doctor-all-passed = 모든 검사를 통과했습니다! LibreFang을 사용할 준비가 되었습니다.
+doctor-title = Λiworker 진단
+doctor-all-passed = 모든 검사를 통과했습니다! Λiworker를 사용할 준비가 되었습니다.
 doctor-repairs-applied = 복구를 적용했습니다. `librefang doctor`를 다시 실행하여 검증하십시오.
 doctor-some-failed = 일부 검사에 실패했습니다.
 doctor-no-api-keys = LLM 제공자 API key를 찾을 수 없습니다!
@@ -446,10 +446,10 @@ hand-resumed = 핸드 인스턴스 '{ $label } (instance: { $instance_id })'가 
 # --- Daemon notify ---
 
 # --- System info ---
-section-system-info = LibreFang 시스템 정보
+section-system-info = Λiworker 시스템 정보
 
 # --- Uninstall ---
-uninstall-warning = 이 작업은 시스템에서 LibreFang을 완전히 제거합니다.
+uninstall-warning = 이 작업은 시스템에서 Λiworker를 완전히 제거합니다.
 uninstall-remove-data-kept =   • { $path }의 데이터 제거 (config 파일은 유지)
 uninstall-remove-all =   • { $path } 제거
 uninstall-remove-binary =   • 바이너리 제거: { $path }
@@ -457,7 +457,7 @@ uninstall-remove-cargo-binary =   • cargo 바이너리 제거: { $path }
 uninstall-remove-autostart =   • 자동 시작 항목 제거 (있는 경우)
 uninstall-clean-path =   • 셸 config에서 PATH 정리 (있는 경우)
 uninstall-confirm-prompt =   확인하려면 'uninstall'을 입력하십시오: 
-uninstall-goodbye = LibreFang이 제거되었습니다. 안녕히 가십시오!
+uninstall-goodbye = Λiworker가 제거되었습니다. 안녕히 가십시오!
 uninstall-cancelled = 취소되었습니다.
 uninstall-stopping-daemon = 실행 중인 데몬을 중지하는 중...
 uninstall-removed = { $path }를 제거했습니다
@@ -494,7 +494,7 @@ init-upgrade-legacy-openclaw-hint = 데이터를 마이그레이션하려면 `li
 init-upgrade-approval-warning = require_approval 목록에 "shell_exec"만 포함되어 있습니다. 파일 작업(file_write, file_delete)은 이제 기본적으로 승인이 필요합니다.
 init-upgrade-approval-hint = 활성화하려면: config.toml의 require_approval에 "file_write"와 "file_delete"를 추가하십시오
 init-upgrade-success-summary = 업그레이드 완료!
-init-upgrade-title = LibreFang 설치 업그레이드 중
+init-upgrade-title = Λiworker 설치 업그레이드 중
 init-upgrade-progress-label = 업그레이드 중
 init-upgrade-backing-up = 구성 백업 중
 init-upgrade-backup-success = 구성을 backups/{ $name }에 백업했습니다
@@ -831,11 +831,11 @@ maintenance-update-unofficial-path = 자동 업데이트는 공식 설치 경로
 maintenance-update-package-manager-hint = 이 바이너리가 다른 패키지 관리자에서 설치된 경우 해당 패키지 관리자로 업데이트하십시오.
 
 # doctor_cmd.rs
-doctor-check-librefang-dir-ok = LibreFang 디렉터리: { $path }
-doctor-check-librefang-dir-fail = LibreFang 디렉터리를 찾을 수 없습니다.
-doctor-check-librefang-dir-created = LibreFang 디렉터리를 생성했습니다
+doctor-check-librefang-dir-ok = Λiworker 디렉터리: { $path }
+doctor-check-librefang-dir-fail = Λiworker 디렉터리를 찾을 수 없습니다.
+doctor-check-librefang-dir-created = Λiworker 디렉터리를 생성했습니다
 doctor-check-librefang-dir-create-fail = 디렉터리 생성에 실패했습니다
-doctor-check-librefang-dir-not-found-init = LibreFang 디렉터리를 찾을 수 없습니다. 먼저 `librefang init`을 실행하십시오.
+doctor-check-librefang-dir-not-found-init = Λiworker 디렉터리를 찾을 수 없습니다. 먼저 `librefang init`을 실행하십시오.
 doctor-check-env-ok = .env 파일 (권한 정상)
 doctor-check-env-fixed = .env 파일 (권한이 0600으로 수정됨)
 doctor-check-env-ok-generic = .env 파일
@@ -978,13 +978,13 @@ doctor-audit-config-syntax-error = { $path }에 TOML 구문 오류가 있습니�
 doctor-audit-config-syntax-error-hint = { $path }을(를) 편집하거나 백업에서 복원하십시오.
 
 doctor-everyapi-absent = EveryAPI 게이트웨이가 감지되지 않았습니다(PATH에 CLI 없음, 자격 증명 파일 없음) — 연결할 대상이 없습니다.
-doctor-everyapi-cli-not-logged-in = EveryAPI CLI는 PATH에 있지만 자격 증명 파일을 찾을 수 없습니다. LibreFang을 이 게이트웨이로 라우팅하려면 먼저 `everyapi login`을 실행하십시오.
+doctor-everyapi-cli-not-logged-in = EveryAPI CLI는 PATH에 있지만 자격 증명 파일을 찾을 수 없습니다. Λiworker를 이 게이트웨이로 라우팅하려면 먼저 `everyapi login`을 실행하십시오.
 doctor-everyapi-credentials-incomplete = EveryAPI 자격 증명 파일은 있으나 사용 가능한 relay_key가 없습니다. `everyapi login`을 다시 실행하여 갱신하십시오.
-doctor-everyapi-not-connected = EveryAPI 자격 증명을 찾았습니다. LibreFang이 관리형 프로바이더를 자동 감지하고 키를 복사하지 않은 채 현재 relay key를 사용합니다.
+doctor-everyapi-not-connected = EveryAPI 자격 증명을 찾았습니다. Λiworker가 관리형 프로바이더를 자동 감지하고 키를 복사하지 않은 채 현재 relay key를 사용합니다.
 doctor-everyapi-provider-only = EveryAPI 프로바이더 항목이 { $path }에서 활성화되어 있습니다. API 드라이버는 이 게이트웨이를 경유합니다.
 doctor-everyapi-provider-without-credentials = EveryAPI 프로바이더 항목이 { $path }에 있지만 사용 가능한 relay key를 찾을 수 없습니다. 이 게이트웨이를 통한 요청은 인증에 실패합니다.
 doctor-everyapi-provider-without-credentials-hint = `everyapi login`을 실행한 뒤 `librefang models connect everyapi`로 저장된 키를 갱신하세요.
-doctor-everyapi-env-route-only = 환경 변수 { $var }가 CLI 하위 프로세스 드라이버(claude-code, codex-cli)를 { $host }로 보냅니다. LibreFang에 대응하는 프로바이더 항목이 없으므로 API 드라이버는 기존에 설정된 프로바이더를 계속 사용합니다.
+doctor-everyapi-env-route-only = 환경 변수 { $var }가 CLI 하위 프로세스 드라이버(claude-code, codex-cli)를 { $host }로 보냅니다. Λiworker에 대응하는 프로바이더 항목이 없으므로 API 드라이버는 기존에 설정된 프로바이더를 계속 사용합니다.
 doctor-everyapi-both-routes = 서로 독립적인 두 개의 게이트웨이 경로가 동시에 활성화되어 있습니다. { $var }는 CLI 하위 프로세스 드라이버(claude-code, codex-cli)를 { $host }로 보내고, { $path }의 프로바이더 항목은 API 드라이버를 별도로 라우팅합니다. 특정 에이전트에 어느 쪽이 적용되는지는 두 설정이 아니라 해당 에이전트의 드라이버에 따라 결정됩니다.
 doctor-everyapi-both-routes-hint = CLI 드라이버와 API 드라이버를 의도적으로 따로 처리하는 경우에만 둘 다 유지하십시오. 그렇지 않다면 { $var }를 해제하거나 { $path }를 삭제하여 하나의 경로만 적용되도록 하십시오.
 
@@ -1007,7 +1007,7 @@ everyapi-connect-provider-rejected = 데몬이 프로바이더 정의를 거부�
 everyapi-connect-pricing-fetch-failed = 게이트웨이의 가격 정보를 가져오지 못했습니다. 모델은 토큰당 가격 없이 등록됩니다.
 everyapi-connect-pricing-fetch-failed-fix = 게이트웨이에 접근할 수 있는지 확인한 뒤 이 명령을 다시 실행하여 가격을 채우십시오. 그때까지 이 모델들의 지출은 어떤 예산에도 집계되지 않습니다.
 everyapi-connect-serialize-failed = 프로바이더 카탈로그를 만들지 못했습니다: { $error }
-everyapi-connect-key-saved = relay key를 LibreFang .env 파일에 { $env_var }(으)로 저장했습니다.
+everyapi-connect-key-saved = relay key를 Λiworker .env 파일에 { $env_var }(으)로 저장했습니다.
 everyapi-connect-key-save-failed = relay key 저장에 실패했습니다: { $error }
 everyapi-connect-provider-written-daemon = 실행 중인 데몬을 통해 { $path }에 프로바이더를 등록했습니다. 재시작이 필요 없습니다.
 everyapi-connect-provider-written-file = 프로바이더를 { $path }에 기록했습니다.
@@ -1078,7 +1078,7 @@ launcher-help-hints = ↑↓/jk 스크롤  PgUp/PgDn  g/G 맨 위/맨 아래  q 
 # CLI shared UI strings
 common-warning-config-default = 경고: { $error }; 이 명령에는 기본 config 값을 사용합니다
 ui-brand-tagline = 오픈 소스 에이전트 운영 체제
-ui-brand-title = LibreFang Agent OS
+ui-brand-title = Λiworker Agent OS
 ui-label-hint = 힌트:
 ui-label-next-steps = 다음 단계
 ui-label-fix = 수정:
@@ -1143,7 +1143,7 @@ approval-header-status = 상태
 approval-header-request = 요청
 
 # Auth command specific keys
-auth-error-create-home-dir = LibreFang 홈 디렉터리 생성에 실패했습니다: { $error }
+auth-error-create-home-dir = Λiworker 홈 디렉터리 생성에 실패했습니다: { $error }
 auth-error-write-secrets = secrets.env 쓰기에 실패했습니다: { $error }
 auth-error-parse-config = config.toml 파싱에 실패했습니다: { $error }
 auth-error-default-model-not-table = default_model이 테이블이 아닙니다
@@ -1624,7 +1624,7 @@ tui-welcome-menu-chat-hint = 로컬에서 커널 부팅, 데몬 불필요
 tui-welcome-menu-setup = 설정 마법사
 tui-welcome-menu-setup-hint = 프로바이더 및 채널 구성
 tui-welcome-menu-exit = 종료
-tui-welcome-menu-exit-hint = LibreFang 종료
+tui-welcome-menu-exit-hint = Λiworker 종료
 tui-welcome-tagline = 에이전트 운영체제
 tui-welcome-ctrl-c-quit = 종료하려면 Ctrl+C를 다시 누르십시오
 tui-welcome-hint-bar = ↑↓ 탐색  enter 선택  q 종료
@@ -2154,7 +2154,7 @@ tui-init-complete-label-daemon =   데몬:
 tui-init-complete-daemon-running = { $url }에서 실행 중
 tui-init-complete-daemon-not-running = 실행되지 않음
 tui-init-complete-daemon-pending = 대기 중
-tui-init-complete-question =   LibreFang을 어떻게 사용하시겠습니까?
+tui-init-complete-question =   Λiworker를 어떻게 사용하시겠습니까?
 tui-init-complete-desktop-desc-installed = 시스템 트레이가 있는 네이티브 창
 tui-init-complete-desktop-desc-not-installed = 설치되지 않음
 tui-init-complete-opt-desktop = 데스크톱 앱

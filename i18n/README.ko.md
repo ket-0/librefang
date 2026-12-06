@@ -1,9 +1,13 @@
 <p align="center">
-  <img src="../public/assets/logo.png" width="160" alt="LibreFang Logo" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../public/assets/logo-dark.png" />
+    <img src="../public/assets/logo.png" width="200" alt="Aiworker logo" />
+  </picture>
 </p>
 
-<h1 align="center">LibreFang</h1>
+<h1 align="center">Λiworker</h1>
 <h3 align="center">자유로운 에이전트 운영체제 — Libre는 자유를 의미합니다</h3>
+<p align="center"><sub>Λiworker is a fork of <a href="https://github.com/librefang/librefang">LibreFang</a>, used under the MIT License.</sub></p>
 
 <p align="center">
   Rust로 구축된 오픈소스 Agent OS. 24개 크레이트. 2,100+ 테스트. clippy 경고 제로.
@@ -32,16 +36,16 @@
 
 ---
 
-## LibreFang이란?
+## Λiworker가란?
 
-LibreFang은 **에이전트 운영체제**입니다 — Rust로 처음부터 구축된 자율형 AI 에이전트 실행 플랫폼입니다. 챗봇 프레임워크도, Python 래퍼도 아닙니다.
+Λiworker는 **에이전트 운영체제**입니다 — Rust로 처음부터 구축된 자율형 AI 에이전트 실행 플랫폼입니다. 챗봇 프레임워크도, Python 래퍼도 아닙니다.
 
-기존 에이전트 프레임워크는 입력을 기다립니다. LibreFang은 **당신을 위해 일하는 에이전트**를 실행합니다 — 스케줄에 따라 24/7, 타겟 모니터링, 리드 생성, 소셜 미디어 관리, 대시보드 보고를 수행합니다.
+기존 에이전트 프레임워크는 입력을 기다립니다. Λiworker는 **당신을 위해 일하는 에이전트**를 실행합니다 — 스케줄에 따라 24/7, 타겟 모니터링, 리드 생성, 소셜 미디어 관리, 대시보드 보고를 수행합니다.
 
-> LibreFang은 [`RightNow-AI/openfang`](https://github.com/RightNow-AI/openfang)의 커뮤니티 포크로, 오픈 거버넌스와 머지 우선 PR 정책을 채택합니다. 자세한 내용은 [GOVERNANCE.md](../GOVERNANCE.md)를 참조하세요.
+> Λiworker는 [`RightNow-AI/openfang`](https://github.com/RightNow-AI/openfang)의 커뮤니티 포크로, 오픈 거버넌스와 머지 우선 PR 정책을 채택합니다. 자세한 내용은 [GOVERNANCE.md](../GOVERNANCE.md)를 참조하세요.
 
 <p align="center">
-  <img src="../public/assets/dashboard.png" width="800" alt="LibreFang 대시보드" />
+  <img src="../public/assets/dashboard.png" width="800" alt="Λiworker 대시보드" />
 </p>
 
 ## 빠른 시작
@@ -63,14 +67,14 @@ librefang start
 <details open>
 <summary><strong>Homebrew</strong></summary>
 
-> 🎉 **LibreFang이 [homebrew-core](https://github.com/Homebrew/homebrew-core/pull/290413)에 등록되었습니다!**
+> 🎉 **Λiworker가 [homebrew-core](https://github.com/Homebrew/homebrew-core/pull/290413)에 등록되었습니다!**
 > 2026-07-08 공식 Homebrew tap에 채택되었습니다 — tap 없이, 별도 설정 없이 CLI를 설치할 수 있습니다.
 
 ```bash
 brew install librefang              # CLI (stable) — 공식 homebrew-core
 ```
 
-데스크톱 앱과 프리릴리스 채널은 계속 LibreFang tap을 통해 배포됩니다:
+데스크톱 앱과 프리릴리스 채널은 계속 Λiworker tap을 통해 배포됩니다:
 
 ```bash
 brew tap librefang/tap
@@ -86,10 +90,10 @@ brew install --cask librefang       # Desktop (stable)
 <summary><strong>Arch Linux (pacman)</strong></summary>
 
 > AUR 계정 등록은 현재 일시적으로 사용할 수 없습니다.
-> 따라서 LibreFang은 공식 pacman 저장소를 통해 서명된 패키지를 제공하고 있습니다.
+> 따라서 Λiworker는 공식 pacman 저장소를 통해 서명된 패키지를 제공하고 있습니다.
 
 ```bash
-# LibreFang 패키지 서명 키를 가져와 로컬에서 신뢰하도록 설정
+# Λiworker 패키지 서명 키를 가져와 로컬에서 신뢰하도록 설정
 curl -fsSL https://packages.librefang.ai/librefang.gpg -o /tmp/librefang.gpg
 sudo pacman-key --add /tmp/librefang.gpg
 sudo pacman-key --finger 2C325B0F88706ED99C45E216DD09DC7D3E70E1E9
@@ -203,8 +207,8 @@ xtask                       빌드 자동화
 ```javascript
 // JavaScript/TypeScript
 npm install @librefang/sdk
-const { LibreFang } = require("@librefang/sdk");
-const client = new LibreFang("http://localhost:4545");
+const { Λiworker } = require("@librefang/sdk");
+const client = new Λiworker("http://localhost:4545");
 const agent = await client.agents.create({ template: "assistant" });
 const reply = await client.agents.message(agent.id, "Hello!");
 ```
@@ -221,8 +225,8 @@ reply = client.agents.message(agent["id"], "Hello!")
 ```rust
 // Rust
 cargo add librefang
-use librefang::LibreFang;
-let client = LibreFang::new("http://localhost:4545");
+use librefang::Λiworker;
+let client = Λiworker::new("http://localhost:4545");
 let agent = client.agents().create(CreateAgentRequest { template: Some("assistant".into()), .. }).await?;
 ```
 

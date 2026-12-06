@@ -11,6 +11,7 @@ use ratatui::widgets::{
     List, ListItem, ListState, Paragraph, Scrollbar, ScrollbarOrientation, ScrollbarState,
 };
 
+use librefang_types::brand::BRAND_NAME;
 use std::path::PathBuf;
 use std::time::Duration;
 
@@ -488,7 +489,7 @@ fn draw_menu(frame: &mut ratatui::Frame, state: &mut LauncherState) {
         let header_lines = vec![
             Line::from(vec![
                 Span::styled(
-                    "LibreFang",
+                    BRAND_NAME,
                     Style::default()
                         .fg(theme::ACCENT)
                         .add_modifier(Modifier::BOLD),
@@ -508,7 +509,7 @@ fn draw_menu(frame: &mut ratatui::Frame, state: &mut LauncherState) {
     } else {
         let header = Line::from(vec![
             Span::styled(
-                "LibreFang",
+                BRAND_NAME,
                 Style::default()
                     .fg(theme::ACCENT)
                     .add_modifier(Modifier::BOLD),

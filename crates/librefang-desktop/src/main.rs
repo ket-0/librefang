@@ -4,7 +4,7 @@
 use clap::Parser;
 
 #[derive(Parser)]
-#[command(name = "librefang-desktop", about = "LibreFang Desktop — Agent OS")]
+#[command(name = "librefang-desktop", about = "Λiworker Desktop — Agent OS")]
 struct Cli {
     /// Connect to a remote LibreFang server URL (e.g. http://192.168.1.100:4545)
     #[arg(long, value_name = "URL")]

@@ -128,7 +128,7 @@ pub(crate) fn service_install_linux(binary: &std::path::Path, librefang_home: &s
 
     let unit = format!(
         "[Unit]\n\
-         Description=LibreFang Agent OS Daemon\n\
+         Description=Λiworker Agent OS Daemon\n\
          Documentation=https://librefang.ai\n\
          After=network-online.target\n\
          Wants=network-online.target\n\

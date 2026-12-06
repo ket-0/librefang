@@ -4,6 +4,7 @@
 
 #![cfg(not(any(target_os = "ios", target_os = "android")))]
 
+use librefang_types::brand::BRAND_NAME;
 use serde::Serialize;
 use tauri_plugin_notification::NotificationExt;
 use tauri_plugin_updater::UpdaterExt;
@@ -50,7 +51,7 @@ pub fn spawn_startup_check(app_handle: tauri::AppHandle) {
                 let _ = app_handle
                     .notification()
                     .builder()
-                    .title("LibreFang Updating...")
+                    .title(format!("{BRAND_NAME} Updating..."))
                     .body(format!("Installing v{version}. App will restart shortly."))
                     .show();
                 // Small delay so notification is visible

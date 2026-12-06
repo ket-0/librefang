@@ -272,7 +272,7 @@ pub fn connection_html() -> String {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LibreFang — Connect</title>
+<title>Λiworker — Connect</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -440,7 +440,7 @@ pub fn connection_html() -> String {
 <body>
 <div class="container">
   <div class="logo">
-    <h1>LibreFang</h1>
+    <h1>Λiworker</h1>
     <p>Agent Operating System</p>
   </div>
 
@@ -461,7 +461,7 @@ pub fn connection_html() -> String {
     <label for="remember">Remember this choice</label>
   </div>
 
-  <button class="btn-reset" id="btn-reset" onclick="uninstallApp()">Uninstall LibreFang</button>
+  <button class="btn-reset" id="btn-reset" onclick="uninstallApp()">Uninstall Λiworker</button>
 
   <div class="status" id="status"></div>
 </div>
@@ -547,7 +547,7 @@ pub fn connection_html() -> String {
   }
 
   async function uninstallApp() {
-    if (!confirm('Uninstall LibreFang? This will remove the application.')) return;
+    if (!confirm('Uninstall Λiworker? This will remove the application.')) return;
     document.getElementById('btn-reset').disabled = true;
     setStatus('Launching uninstaller...', 'info');
     try {

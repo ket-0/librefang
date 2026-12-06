@@ -1,6 +1,6 @@
 # --- Daemon lifecycle ---
 daemon-starting = Запуск демона...
-daemon-stopped = Демон LibreFang зупинений.
+daemon-stopped = Демон Λiworker зупинений.
 kernel-booted = Ядро завантажено ({ $provider }/{ $model })
 models-available = Доступно моделей: { $count }
 agents-loaded = Завантажено агентів: { $count }
@@ -116,8 +116,8 @@ hint-config-edit = Виправте за допомогою: librefang config ed
 hint-set-key = Або виконайте: librefang config set-key groq
 
 # --- Init ---
-init-quick-success = LibreFang ініціалізовано (швидкий режим)
-init-interactive-success = LibreFang ініціалізовано!
+init-quick-success = Λiworker ініціалізовано (швидкий режим)
+init-interactive-success = Λiworker ініціалізовано!
 init-cancelled = Налаштування скасовано.
 init-next-start = Запуск демона:  librefang start
 init-next-chat = Чат:              librefang chat
@@ -144,7 +144,7 @@ error-daemon-comm-fix = Перевірте `librefang status` або перез�
 error-boot-config = Не вдалося розібрати конфігурацію
 error-boot-config-fix = Перевірте синтаксис вашого config.toml: librefang config show
 error-boot-db = Помилка бази даних (файл може бути заблокований)
-error-boot-db-fix = Перевірте, чи запущений інший процес LibreFang: librefang status
+error-boot-db-fix = Перевірте, чи запущений інший процес Λiworker: librefang status
 error-boot-auth = Помилка автентифікації провайдера LLM
 error-boot-auth-fix = Виконайте `librefang doctor`, щоб перевірити конфігурацію API-ключів
 error-boot-generic = Не вдалося завантажити ядро: { $error }
@@ -184,8 +184,8 @@ manifest-not-found-fix = Використовуйте `librefang agent new`, щ�
 error-reading-manifest = Помилка читання маніфесту: { $error }
 
 # --- Status ---
-section-daemon-status = Статус демона LibreFang
-section-status-inprocess = Статус LibreFang (внутрішньопроцесний)
+section-daemon-status = Статус демона Λiworker
+section-status-inprocess = Статус Λiworker (внутрішньопроцесний)
 section-active-agents = Активні агенти
 section-persisted-agents = Збережені агенти
 label-daemon-not-running = НЕ ЗАПУЩЕНИЙ
@@ -214,8 +214,8 @@ auth-api-key = API-ключ
 auth-dashboard-login = логін панелі приладів
 
 # --- Doctor ---
-doctor-title = Діагностика LibreFang
-doctor-all-passed = Усі перевірки пройдено! LibreFang готовий до роботи.
+doctor-title = Діагностика Λiworker
+doctor-all-passed = Усі перевірки пройдено! Λiworker готовий до роботи.
 doctor-repairs-applied = Виправлення застосовано. Запустіть `librefang doctor` знову для перевірки.
 doctor-some-failed = Деякі перевірки не пройдено.
 doctor-no-api-keys = Не знайдено API-ключів провайдерів LLM!
@@ -459,10 +459,10 @@ hand-resumed = Екземпляр Hands '{ $label } (екземпляр: { $inst
 # --- Daemon notify ---
 
 # --- System info ---
-section-system-info = Системна інформація LibreFang
+section-system-info = Системна інформація Λiworker
 
 # --- Uninstall ---
-uninstall-warning = Це повністю видалить LibreFang з вашої системи.
+uninstall-warning = Це повністю видалить Λiworker з вашої системи.
 uninstall-remove-data-kept =   • Видалити дані в { $path } (зберегти файли конфігурації)
 uninstall-remove-all =   • Видалити { $path }
 uninstall-remove-binary =   • Видалити бінарний файл: { $path }
@@ -470,7 +470,7 @@ uninstall-remove-cargo-binary =   • Видалити бінарний файл
 uninstall-remove-autostart =   • Видалити записи автозапуску (якщо є)
 uninstall-clean-path =   • Очистити PATH у конфігураціях оболонки (якщо є)
 uninstall-confirm-prompt =   Введіть 'uninstall' для підтвердження: 
-uninstall-goodbye = LibreFang було видалено. Бувайте!
+uninstall-goodbye = Λiworker було видалено. Бувайте!
 uninstall-cancelled = Скасовано.
 uninstall-stopping-daemon = Зупинка запущеного демона...
 uninstall-removed = Видалено { $path }
@@ -507,7 +507,7 @@ init-upgrade-legacy-openclaw-hint = Виконайте `librefang migrate --from
 init-upgrade-approval-warning = Ваш список require_approval містить лише "shell_exec". Файлові операції (file_write, file_delete) тепер вимагають схвалення за замовчуванням.
 init-upgrade-approval-hint = Щоб увімкнути: додайте "file_write" та "file_delete" до require_approval у config.toml
 init-upgrade-success-summary = Оновлення завершено!
-init-upgrade-title = Оновлення встановлення LibreFang
+init-upgrade-title = Оновлення встановлення Λiworker
 init-upgrade-progress-label = Оновлення
 init-upgrade-backing-up = Резервне копіювання конфігурації
 init-upgrade-backup-success = Резервну копію конфігурації збережено у backups/{ $name }
@@ -844,11 +844,11 @@ maintenance-update-unofficial-path = Автоматичне оновлення �
 maintenance-update-package-manager-hint = Якщо цей файл було встановлено через інший менеджер пакетів, оновіть його за допомогою цього менеджера.
 
 # doctor_cmd.rs
-doctor-check-librefang-dir-ok = Директорія LibreFang: { $path }
-doctor-check-librefang-dir-fail = Директорію LibreFang не знайдено.
-doctor-check-librefang-dir-created = Створено директорію LibreFang
+doctor-check-librefang-dir-ok = Директорія Λiworker: { $path }
+doctor-check-librefang-dir-fail = Директорію Λiworker не знайдено.
+doctor-check-librefang-dir-created = Створено директорію Λiworker
 doctor-check-librefang-dir-create-fail = Не вдалося створити директорію
-doctor-check-librefang-dir-not-found-init = Директорію LibreFang не знайдено. Спочатку запустіть `librefang init`.
+doctor-check-librefang-dir-not-found-init = Директорію Λiworker не знайдено. Спочатку запустіть `librefang init`.
 doctor-check-env-ok = Файл .env (права доступу в нормі)
 doctor-check-env-fixed = Файл .env (права доступу виправлено на 0600)
 doctor-check-env-ok-generic = Файл .env
@@ -991,13 +991,13 @@ doctor-audit-config-syntax-error = { $path } містить синтаксичн
 doctor-audit-config-syntax-error-hint = Відредагуйте { $path } або відновіть її з бекапу.
 
 doctor-everyapi-absent = Шлюз EveryAPI не виявлено (немає CLI у PATH, немає файлу облікових даних) — підключати нічого.
-doctor-everyapi-cli-not-logged-in = EveryAPI CLI є у PATH, але файл облікових даних не знайдено; спершу виконайте `everyapi login`, якщо хочете спрямувати LibreFang через цей шлюз.
+doctor-everyapi-cli-not-logged-in = EveryAPI CLI є у PATH, але файл облікових даних не знайдено; спершу виконайте `everyapi login`, якщо хочете спрямувати Λiworker через цей шлюз.
 doctor-everyapi-credentials-incomplete = Файл облікових даних EveryAPI існує, але не містить придатного relay_key; виконайте `everyapi login` ще раз, щоб оновити його.
-doctor-everyapi-not-connected = Облікові дані EveryAPI знайдено; LibreFang автоматично виявить керованого провайдера й використає поточний relay key без копіювання.
+doctor-everyapi-not-connected = Облікові дані EveryAPI знайдено; Λiworker автоматично виявить керованого провайдера й використає поточний relay key без копіювання.
 doctor-everyapi-provider-only = Запис провайдера EveryAPI активний у { $path }; API-драйвери йдуть через шлюз.
 doctor-everyapi-provider-without-credentials = Запис провайдера EveryAPI існує у { $path }, але придатного relay-ключа не знайдено; запити через шлюз не пройдуть автентифікацію.
 doctor-everyapi-provider-without-credentials-hint = Виконайте `everyapi login`, потім `librefang models connect everyapi`, щоб оновити збережений ключ.
-doctor-everyapi-env-route-only = Змінна середовища { $var } спрямовує драйвери-підпроцеси CLI (claude-code, codex-cli) на { $host }; у LibreFang немає відповідного запису провайдера, тож API-драйвери й далі використовують налаштованих провайдерів.
+doctor-everyapi-env-route-only = Змінна середовища { $var } спрямовує драйвери-підпроцеси CLI (claude-code, codex-cli) на { $host }; у Λiworker немає відповідного запису провайдера, тож API-драйвери й далі використовують налаштованих провайдерів.
 doctor-everyapi-both-routes = Одночасно активні два незалежні маршрути до шлюзу: { $var } спрямовує драйвери-підпроцеси CLI (claude-code, codex-cli) на { $host }, а запис провайдера у { $path } окремо маршрутизує API-драйвери. Який саме маршрут діє для конкретного агента, залежить від його драйвера, а не від жодного з цих налаштувань.
 doctor-everyapi-both-routes-hint = Залиште обидва лише якщо ви свідомо покриваєте CLI- та API-драйвери окремо; інакше приберіть { $var } або видаліть { $path }, щоб діяв один маршрут.
 
@@ -1020,7 +1020,7 @@ everyapi-connect-provider-rejected = Демон відхилив визначе�
 everyapi-connect-pricing-fetch-failed = Не вдалося отримати тарифи шлюзу; моделі буде зареєстровано без потокенної ціни.
 everyapi-connect-pricing-fetch-failed-fix = Переконайтеся, що шлюз доступний, і запустіть команду ще раз, щоб заповнити тарифи. До того часу витрати на ці моделі не враховуються в жодному бюджеті.
 everyapi-connect-serialize-failed = Не вдалося побудувати каталог провайдера: { $error }
-everyapi-connect-key-saved = Relay-ключ збережено у файлі .env LibreFang під іменем { $env_var }.
+everyapi-connect-key-saved = Relay-ключ збережено у файлі .env Λiworker під іменем { $env_var }.
 everyapi-connect-key-save-failed = Не вдалося зберегти relay-ключ: { $error }
 everyapi-connect-provider-written-daemon = Провайдера зареєстровано через запущений демон у { $path }; перезапуск не потрібен.
 everyapi-connect-provider-written-file = Провайдера записано до { $path }.
@@ -1092,7 +1092,7 @@ launcher-help-hints = ↑↓/jk прокрутка  PgUp/PgDn  g/G вгору/в
 # CLI shared UI strings
 common-warning-config-default = попередження: { $error }; використовуються стандартні значення конфігурації для цієї команди
 ui-brand-tagline = Відкрита операційна система для агентів
-ui-brand-title = LibreFang Agent OS
+ui-brand-title = Λiworker Agent OS
 ui-label-hint = підказка:
 ui-label-next-steps = Наступні кроки
 ui-label-fix = виправити:
@@ -1157,7 +1157,7 @@ approval-header-status = СТАТУС
 approval-header-request = ЗАПИТ
 
 # Auth command specific keys
-auth-error-create-home-dir = Не вдалося створити домашню директорію LibreFang: { $error }
+auth-error-create-home-dir = Не вдалося створити домашню директорію Λiworker: { $error }
 auth-error-write-secrets = Не вдалося записати secrets.env: { $error }
 auth-error-parse-config = Не вдалося розібрати config.toml: { $error }
 auth-error-default-model-not-table = default_model не є таблицею
@@ -1638,7 +1638,7 @@ tui-welcome-menu-chat-hint = локальний запуск ядра без д�
 tui-welcome-menu-setup = Майстер налаштування
 tui-welcome-menu-setup-hint = налаштування провайдерів та каналів
 tui-welcome-menu-exit = Вихід
-tui-welcome-menu-exit-hint = вийти з LibreFang
+tui-welcome-menu-exit-hint = вийти з Λiworker
 tui-welcome-tagline = Операційна система агентів
 tui-welcome-ctrl-c-quit = Натисніть Ctrl+C ще раз для виходу
 tui-welcome-hint-bar = ↑↓ навігація  enter вибір  q вихід
@@ -2175,7 +2175,7 @@ tui-init-complete-label-daemon =   Демон:
 tui-init-complete-daemon-running = працює на { $url }
 tui-init-complete-daemon-not-running = не запущено
 tui-init-complete-daemon-pending = очікується
-tui-init-complete-question =   Як ви хочете використовувати LibreFang?
+tui-init-complete-question =   Як ви хочете використовувати Λiworker?
 tui-init-complete-desktop-desc-installed = нативне вікно з системним треєм
 tui-init-complete-desktop-desc-not-installed = не встановлено
 tui-init-complete-opt-desktop = Desktop-додаток

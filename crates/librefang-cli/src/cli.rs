@@ -23,7 +23,7 @@ const AFTER_HELP: &str = "\
   librefang doctor               Run diagnostic health checks
   librefang channel setup        Interactive channel setup wizard
   librefang cron list            List scheduled jobs
-  librefang uninstall            Completely remove LibreFang from your system
+  librefang uninstall            Completely remove Λiworker from your system
 
 \x1b[1;36mQuick Start:\x1b[0m
   1. librefang init              Set up config + API key
@@ -39,8 +39,8 @@ const AFTER_HELP: &str = "\
 #[command(
     name = "librefang",
     version,
-    about = "\u{1F40D} LibreFang \u{2014} Open-source Agent Operating System",
-    long_about = "\u{1F40D} LibreFang \u{2014} Open-source Agent Operating System\n\n\
+    about = "Λiworker \u{2014} Open-source Agent Operating System",
+    long_about = "Λiworker \u{2014} Open-source Agent Operating System\n\n\
                   Deploy, manage, and orchestrate AI agents from your terminal.\n\
                   40 channels \u{00b7} 60 skills \u{00b7} 50+ models \u{00b7} infinite possibilities.",
     after_help = AFTER_HELP,
@@ -58,7 +58,7 @@ pub(crate) struct Cli {
 pub(crate) enum Commands {
     /// Initialize LibreFang (create ~/.librefang/ and default config).
     #[command(
-        long_about = "Initialize LibreFang by creating the ~/.librefang/ directory and a default config.toml.\n\nThis is the first command you should run after installing LibreFang. It sets up\nthe data directory, writes a default configuration, and optionally prompts for\nan API key.\n\nExamples:\n  librefang init              # Interactive setup with prompts\n  librefang init --quick      # Non-interactive, just write defaults (CI/scripts)"
+        long_about = "Initialize Λiworker by creating the ~/.librefang/ directory and a default config.toml.\n\nThis is the first command you should run after installing LibreFang. It sets up\nthe data directory, writes a default configuration, and optionally prompts for\nan API key.\n\nExamples:\n  librefang init              # Interactive setup with prompts\n  librefang init --quick      # Non-interactive, just write defaults (CI/scripts)"
     )]
     Init {
         /// Quick mode: no prompts, just write config + .env (for CI/scripts).
@@ -70,7 +70,7 @@ pub(crate) enum Commands {
     },
     /// Start the LibreFang kernel daemon (API server + kernel).
     #[command(
-        long_about = "Start the LibreFang kernel daemon, which runs the API server and agent runtime.\n\nBy default the daemon detaches into the background. Use --foreground to keep it\nattached to the current terminal, or --tail to detach but stream logs.\n\nExamples:\n  librefang start                # Start daemon in the background\n  librefang start --tail         # Start and follow log output\n  librefang start --foreground   # Run in the foreground (Ctrl+C to stop)"
+        long_about = "Start the Λiworker kernel daemon, which runs the API server and agent runtime.\n\nBy default the daemon detaches into the background. Use --foreground to keep it\nattached to the current terminal, or --tail to detach but stream logs.\n\nExamples:\n  librefang start                # Start daemon in the background\n  librefang start --tail         # Start and follow log output\n  librefang start --foreground   # Run in the foreground (Ctrl+C to stop)"
     )]
     Start {
         /// Follow the daemon log after launching it in the background.
@@ -119,7 +119,7 @@ pub(crate) enum Commands {
     },
     /// Update the CLI to the latest published release.
     #[command(
-        long_about = "Update the LibreFang CLI binary to the latest published GitHub release.\n\nBy default, downloads and installs the latest release for your configured\nupdate channel. Use --check to see if an update is available without\ninstalling, --version to pin a specific tag, or --channel to override.\n\nChannels (like Apple software updates):\n  stable  — only stable releases (default)\n  beta    — stable + beta releases\n  rc      — all releases including release candidates\n\nSet a persistent default in config.toml:\n  update_channel = \"rc\"\n\nExamples:\n  librefang update                   # Install latest for your channel\n  librefang update --check           # Check for updates only\n  librefang update --channel rc      # Use rc channel for this update\n  librefang update --version v0.4.0  # Install a specific version"
+        long_about = "Update the Λiworker CLI binary to the latest published GitHub release.\n\nBy default, downloads and installs the latest release for your configured\nupdate channel. Use --check to see if an update is available without\ninstalling, --version to pin a specific tag, or --channel to override.\n\nChannels (like Apple software updates):\n  stable  — only stable releases (default)\n  beta    — stable + beta releases\n  rc      — all releases including release candidates\n\nSet a persistent default in config.toml:\n  update_channel = \"rc\"\n\nExamples:\n  librefang update                   # Install latest for your channel\n  librefang update --check           # Check for updates only\n  librefang update --channel rc      # Use rc channel for this update\n  librefang update --version v0.4.0  # Install a specific version"
     )]
     Update {
         /// Check whether a newer release exists without installing it.
@@ -135,7 +135,7 @@ pub(crate) enum Commands {
     },
     /// Stop the running daemon.
     #[command(
-        long_about = "Stop the running LibreFang daemon.\n\nSends a shutdown signal to the background daemon process. If no daemon is\nrunning, this is a no-op.\n\nExamples:\n  librefang stop"
+        long_about = "Stop the running Λiworker daemon.\n\nSends a shutdown signal to the background daemon process. If no daemon is\nrunning, this is a no-op.\n\nExamples:\n  librefang stop"
     )]
     Stop,
     /// Manage agents (new, list, chat, kill, spawn) [*].
@@ -182,7 +182,7 @@ pub(crate) enum Commands {
     /// Show or edit configuration (show, edit, get, set, keys) [*].
     #[command(
         subcommand,
-        long_about = "Show, edit, and manage the LibreFang configuration.\n\nExamples:\n  librefang config show                           # Print current config\n  librefang config edit                           # Open in $EDITOR\n  librefang config get default_model.provider     # Get a value\n  librefang config set api_listen 0.0.0.0:8080    # Set a value\n  librefang config unset api.cors_origin          # Remove a key\n  librefang config set-key groq                   # Save API key interactively\n  librefang config delete-key groq                # Remove an API key\n  librefang config test-key groq                  # Test connectivity"
+        long_about = "Show, edit, and manage the Λiworker configuration.\n\nExamples:\n  librefang config show                           # Print current config\n  librefang config edit                           # Open in $EDITOR\n  librefang config get default_model.provider     # Get a value\n  librefang config set api_listen 0.0.0.0:8080    # Set a value\n  librefang config unset api.cors_origin          # Remove a key\n  librefang config set-key groq                   # Save API key interactively\n  librefang config delete-key groq                # Remove an API key\n  librefang config test-key groq                  # Test connectivity"
     )]
     Config(ConfigCommands),
     /// Quick chat with the default agent.
@@ -195,7 +195,7 @@ pub(crate) enum Commands {
     },
     /// Show kernel status.
     #[command(
-        long_about = "Show the current status of the LibreFang kernel daemon.\n\nDisplays uptime, version, default provider/model, health checks, and (when an\n`api_key` is configured) agent list, sessions, and memory usage. Without a key\nthe command still works — only the protected detail section is hidden.\n\nExit codes:\n  0  daemon running and healthy\n  1  daemon not running (in-process fallback)\n  2  daemon running but reporting a degraded status\n  3  daemon port claims to be open but /api/health is unreachable\n\nExamples:\n  librefang status             # Pretty-printed status\n  librefang status --json      # JSON output for scripting\n  librefang status -v          # Verbose: config warnings, auth, MCP, peers\n  librefang status -q          # Quiet: one-line summary\n  librefang status --watch 2   # Refresh every 2 seconds (Ctrl+C to stop)"
+        long_about = "Show the current status of the Λiworker kernel daemon.\n\nDisplays uptime, version, default provider/model, health checks, and (when an\n`api_key` is configured) agent list, sessions, and memory usage. Without a key\nthe command still works — only the protected detail section is hidden.\n\nExit codes:\n  0  daemon running and healthy\n  1  daemon not running (in-process fallback)\n  2  daemon running but reporting a degraded status\n  3  daemon port claims to be open but /api/health is unreachable\n\nExamples:\n  librefang status             # Pretty-printed status\n  librefang status --json      # JSON output for scripting\n  librefang status -v          # Verbose: config warnings, auth, MCP, peers\n  librefang status -q          # Quiet: one-line summary\n  librefang status --watch 2   # Refresh every 2 seconds (Ctrl+C to stop)"
     )]
     Status {
         /// Output as JSON for scripting.
@@ -213,7 +213,7 @@ pub(crate) enum Commands {
     },
     /// Run diagnostic health checks.
     #[command(
-        long_about = "Run diagnostic health checks on your LibreFang installation.\n\nChecks config files, data directories, API keys, daemon connectivity,\nand installed dependencies. Use --repair to auto-fix common issues.\n\nExamples:\n  librefang doctor            # Run all checks\n  librefang doctor --repair   # Auto-fix missing dirs/config\n  librefang doctor --json     # JSON output for CI pipelines"
+        long_about = "Run diagnostic health checks on your Λiworker installation.\n\nChecks config files, data directories, API keys, daemon connectivity,\nand installed dependencies. Use --repair to auto-fix common issues.\n\nExamples:\n  librefang doctor            # Run all checks\n  librefang doctor --repair   # Auto-fix missing dirs/config\n  librefang doctor --json     # JSON output for CI pipelines"
     )]
     Doctor {
         /// Output as JSON for scripting.
@@ -225,7 +225,7 @@ pub(crate) enum Commands {
     },
     /// Open the web dashboard in the default browser.
     #[command(
-        long_about = "Open the LibreFang web dashboard in your default browser.\n\nRequires the daemon to be running (serves at http://127.0.0.1:4545/ by default).\n\nExamples:\n  librefang dashboard"
+        long_about = "Open the Λiworker web dashboard in your default browser.\n\nRequires the daemon to be running (serves at http://127.0.0.1:4545/ by default).\n\nExamples:\n  librefang dashboard"
     )]
     Dashboard,
     /// Generate shell completion scripts.
@@ -239,7 +239,7 @@ pub(crate) enum Commands {
     },
     /// MCP (Model Context Protocol) server management.
     #[command(
-        long_about = "Manage MCP (Model Context Protocol) servers.\n\nCalled without a subcommand, starts the stdio MCP server that exposes\nLibreFang to MCP-compatible clients (Claude Code, Cursor, ...).\n\nExamples:\n  librefang mcp                    # Start the stdio MCP server\n  librefang mcp list               # List configured MCP servers\n  librefang mcp catalog            # List installable catalog entries\n  librefang mcp add github         # Install the 'github' catalog entry\n  librefang mcp add slack --key xoxb-...  # Provide key inline\n  librefang mcp remove github      # Remove an MCP server by id"
+        long_about = "Manage MCP (Model Context Protocol) servers.\n\nCalled without a subcommand, starts the stdio MCP server that exposes\nΛiworker to MCP-compatible clients (Claude Code, Cursor, ...).\n\nExamples:\n  librefang mcp                    # Start the stdio MCP server\n  librefang mcp list               # List configured MCP servers\n  librefang mcp catalog            # List installable catalog entries\n  librefang mcp add github         # Install the 'github' catalog entry\n  librefang mcp add slack --key xoxb-...  # Provide key inline\n  librefang mcp remove github      # Remove an MCP server by id"
     )]
     Mcp {
         #[command(subcommand)]
@@ -252,7 +252,7 @@ pub(crate) enum Commands {
     /// JetBrains spawn this as a child process per workspace and
     /// drive prompts / approvals / streaming through it.
     #[command(
-        long_about = "Run the Agent Client Protocol (ACP) server over stdio (#3313).\n\nExposes a LibreFang agent to ACP-compatible editors (Zed, VS Code, JetBrains).\nThe editor spawns `librefang acp` as a child process per workspace; this\ncommand runs an in-process kernel and serves the JSON-RPC protocol on\nstdin/stdout until the editor disconnects.\n\nExamples:\n  librefang acp                    # Use the default agent (\"assistant\")\n  librefang acp --agent reviewer   # Use a named agent\n  librefang acp --agent <uuid>     # Use an agent by UUID"
+        long_about = "Run the Agent Client Protocol (ACP) server over stdio (#3313).\n\nExposes a Λiworker agent to ACP-compatible editors (Zed, VS Code, JetBrains).\nThe editor spawns `librefang acp` as a child process per workspace; this\ncommand runs an in-process kernel and serves the JSON-RPC protocol on\nstdin/stdout until the editor disconnects.\n\nExamples:\n  librefang acp                    # Use the default agent (\"assistant\")\n  librefang acp --agent reviewer   # Use a named agent\n  librefang acp --agent <uuid>     # Use an agent by UUID"
     )]
     Acp {
         /// Agent name or UUID to embed. Defaults to "assistant".
@@ -368,7 +368,7 @@ pub(crate) enum Commands {
     },
     /// Tail the LibreFang log file.
     #[command(
-        long_about = "Tail the LibreFang daemon log file.\n\nShows recent log lines and optionally follows new output in real time.\n\nExamples:\n  librefang logs                  # Show last 50 lines\n  librefang logs --lines 100      # Show last 100 lines\n  librefang logs -f                # Follow log output\n  librefang logs --lines 20 -f    # Show 20 lines then follow"
+        long_about = "Tail the Λiworker daemon log file.\n\nShows recent log lines and optionally follows new output in real time.\n\nExamples:\n  librefang logs                  # Show last 50 lines\n  librefang logs --lines 100      # Show last 100 lines\n  librefang logs -f                # Follow log output\n  librefang logs --lines 20 -f    # Show 20 lines then follow"
     )]
     Logs {
         /// Number of lines to show.
@@ -481,7 +481,7 @@ pub(crate) enum Commands {
     /// Manage boot service (systemd/launchd/Windows autostart) [*].
     #[command(
         subcommand,
-        long_about = "Install, remove, or check the status of a system boot service so LibreFang\nstarts automatically on login/boot.\n\nExamples:\n  librefang service install      # Register auto-start service\n  librefang service uninstall    # Remove auto-start service\n  librefang service status       # Check if the service is registered"
+        long_about = "Install, remove, or check the status of a system boot service so Λiworker\nstarts automatically on login/boot.\n\nExamples:\n  librefang service install      # Register auto-start service\n  librefang service uninstall    # Remove auto-start service\n  librefang service status       # Check if the service is registered"
     )]
     Service(ServiceCommands),
     /// Reset local config and state.
@@ -495,7 +495,7 @@ pub(crate) enum Commands {
     },
     /// Completely uninstall LibreFang from your system.
     #[command(
-        long_about = "Completely uninstall LibreFang from your system.\n\nRemoves the binary, data directory, config files, and all related state.\nUse --keep-config to preserve config.toml, .env, and secrets.env.\n\nExamples:\n  librefang uninstall                     # Interactive confirmation\n  librefang uninstall --confirm           # Skip confirmation\n  librefang uninstall --confirm --keep-config  # Keep config files"
+        long_about = "Completely uninstall Λiworker from your system.\n\nRemoves the binary, data directory, config files, and all related state.\nUse --keep-config to preserve config.toml, .env, and secrets.env.\n\nExamples:\n  librefang uninstall                     # Interactive confirmation\n  librefang uninstall --confirm           # Skip confirmation\n  librefang uninstall --confirm --keep-config  # Keep config files"
     )]
     Uninstall {
         /// Skip confirmation prompt (also --yes).
@@ -585,7 +585,7 @@ pub(crate) enum VaultCommands {
 pub(crate) enum AuthCommands {
     /// Authenticate with ChatGPT using browser or device auth.
     #[command(
-        long_about = "Authenticate with ChatGPT using the OpenAI Codex login flow.\n\nBy default this opens a browser and waits for the localhost callback.\nUse --device-auth for headless or remote environments. If device auth is\nnot enabled for the current OpenAI account or workspace, LibreFang falls\nback to the standard browser login flow.\n\nExamples:\n  librefang auth chatgpt\n  librefang auth chatgpt --device-auth"
+        long_about = "Authenticate with ChatGPT using the OpenAI Codex login flow.\n\nBy default this opens a browser and waits for the localhost callback.\nUse --device-auth for headless or remote environments. If device auth is\nnot enabled for the current OpenAI account or workspace, Λiworker falls\nback to the standard browser login flow.\n\nExamples:\n  librefang auth chatgpt\n  librefang auth chatgpt --device-auth"
     )]
     Chatgpt {
         /// Use the OpenAI device auth flow before falling back to browser auth.
@@ -778,7 +778,7 @@ pub(crate) enum SkillCommands {
     },
     /// List installed skills.
     #[command(
-        long_about = "List all skills currently installed in this LibreFang instance.\n\nExamples:\n  librefang skill list\n  librefang skill list --hand clip"
+        long_about = "List all skills currently installed in this Λiworker instance.\n\nExamples:\n  librefang skill list\n  librefang skill list --hand clip"
     )]
     List {
         /// List skills installed in a specific hand's workspace.
@@ -1111,7 +1111,7 @@ pub(crate) enum HandCommands {
 pub(crate) enum ConfigCommands {
     /// Show the current configuration.
     #[command(
-        long_about = "Print the current LibreFang configuration to stdout.\n\nExamples:\n  librefang config show"
+        long_about = "Print the current Λiworker configuration to stdout.\n\nExamples:\n  librefang config show"
     )]
     Show,
     /// Open the configuration file in your editor.
@@ -1496,7 +1496,7 @@ pub(crate) enum ModelsCommands {
     },
     /// Register an external AI gateway as an LLM provider.
     #[command(
-        long_about = "Register an external AI gateway as a custom LLM provider.\n\nReads the gateway's own credentials file, fetches its live model list, and writes a provider entry plus the API key into the LibreFang home directory.\n\nSupported targets:\n  everyapi  # reads ~/.config/everyapi/credentials.json\n\nExamples:\n  librefang models connect everyapi\n  librefang models connect everyapi --set-default"
+        long_about = "Register an external AI gateway as a custom LLM provider.\n\nReads the gateway's own credentials file, fetches its live model list, and writes a provider entry plus the API key into the Λiworker home directory.\n\nSupported targets:\n  everyapi  # reads ~/.config/everyapi/credentials.json\n\nExamples:\n  librefang models connect everyapi\n  librefang models connect everyapi --set-default"
     )]
     Connect {
         /// Gateway to connect (currently only "everyapi").
@@ -1740,7 +1740,7 @@ pub(crate) enum MemoryCommands {
 pub(crate) enum DevicesCommands {
     /// List paired devices.
     #[command(
-        long_about = "List all devices currently paired with this LibreFang instance.\n\nExamples:\n  librefang devices list\n  librefang devices list --json"
+        long_about = "List all devices currently paired with this Λiworker instance.\n\nExamples:\n  librefang devices list\n  librefang devices list --json"
     )]
     List {
         /// Output as JSON for scripting.
@@ -1891,7 +1891,7 @@ pub(crate) enum SystemCommands {
     },
     /// Show version information.
     #[command(
-        long_about = "Show the LibreFang version, build info, and commit hash.\n\nExamples:\n  librefang system version\n  librefang system version --json"
+        long_about = "Show the Λiworker version, build info, and commit hash.\n\nExamples:\n  librefang system version\n  librefang system version --json"
     )]
     Version {
         /// Output as JSON for scripting.
@@ -1904,7 +1904,7 @@ pub(crate) enum SystemCommands {
 pub(crate) enum ServiceCommands {
     /// Register auto-start service so LibreFang starts on boot/login.
     #[command(
-        long_about = "Register a system service so LibreFang starts automatically.\n\nOn Linux:   creates a systemd user service (~/.config/systemd/user/librefang.service)\nOn macOS:   creates a LaunchAgent (~/Library/LaunchAgents/ai.librefang.daemon.plist)\nOn Windows: adds a registry entry (HKCU\\...\\Run)\n\nAll three start the daemon once the user logs in. Pass --system on macOS for a\nLaunchDaemon that starts at boot instead, before any login.\n\nExamples:\n  librefang service install\n  sudo librefang service install --system"
+        long_about = "Register a system service so Λiworker starts automatically.\n\nOn Linux:   creates a systemd user service (~/.config/systemd/user/librefang.service)\nOn macOS:   creates a LaunchAgent (~/Library/LaunchAgents/ai.librefang.daemon.plist)\nOn Windows: adds a registry entry (HKCU\\...\\Run)\n\nAll three start the daemon once the user logs in. Pass --system on macOS for a\nLaunchDaemon that starts at boot instead, before any login.\n\nExamples:\n  librefang service install\n  sudo librefang service install --system"
     )]
     Install {
         /// macOS only: install a boot-time LaunchDaemon instead of a login-time LaunchAgent. Requires sudo.

@@ -1006,7 +1006,7 @@ pub(crate) fn cmd_skill_create() {
                 "src/main.py".to_string(),
                 format!(
                     r#"#!/usr/bin/env python3
-"""LibreFang skill: {name}"""
+"""Λiworker skill: {name}"""
 import json
 import sys
 
@@ -1032,7 +1032,7 @@ if __name__ == "__main__":
             files: vec![(
                 "src/index.js".to_string(),
                 format!(
-                    r#"// LibreFang skill: {name}
+                    r#"// Λiworker skill: {name}
 const chunks = [];
 process.stdin.on("data", (c) => chunks.push(c));
 process.stdin.on("end", () => {{
@@ -1079,7 +1079,7 @@ panic = "abort"
                 (
                     "src/lib.rs".to_string(),
                     format!(
-                        r#"//! LibreFang skill: {name}
+                        r#"//! Λiworker skill: {name}
 use librefang_skill::{{skill, Request}};
 use serde_json::{{json, Value}};
 
